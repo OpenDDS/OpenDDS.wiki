@@ -45,7 +45,12 @@ One challenge is to efficiently route messages between the clusters and minimize
 
 The goal is to make discovery using the RtpsRelay as efficient as the InfoRepo.
 There are two scenarios to consider assuming a full mesh where every participant interacts with every other participant.
+
 First, consider a "relay only" scenario where all messages are exchanged via the relay.
 The current approach of traditional RTPS discovery results in the n^2 traffic all flowing through the relay.
+Theoretically, each participant should send its publications and subscriptions once (to the relay).
+It should then receive matching publications and subscriptions from the relay.
+The inter-relay communication necessary to accomplish this will probably need to use RPC (perhaps DDS RPC) which in turn would benefit from better publisher-side content filtering.
+
 Second, consider a "relay assist" scenario where participants are using the RtpsRelay but can still exchange messages directly (or perhaps through ICE).
 This may result in a mode where the RtpsRelay only distributes SPDP messages.
