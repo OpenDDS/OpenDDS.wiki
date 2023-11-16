@@ -7,6 +7,7 @@
     * Remove internal statistics
     * Remove Excel plugin
     * Remove JMS support
+    * Remove modeling SDK
     * C++ version and compiler upgrade
 * OpenDDS 4
   * Remove dependency on TAO
