@@ -1,10 +1,33 @@
-* [Finish ConfigStore work](https://github.com/orgs/OpenDDS/projects/2)
+* OpenDDS 3
+  * [Finish ConfigStore work](https://github.com/orgs/OpenDDS/projects/2)
+  * 3 to 4 Transition
+    * Remove UDP transport
+    * Remove multicast transport
+    * Remove monitor
+    * Remove internal statistics
+    * Remove Excel plugin
+    * Remove JMS support
+    * C++ version and compiler upgrade
 * OpenDDS 4
-* Remove dependency on TAO
-  * Replace `tao_idl` with `opendds_idl`
-  * Make RtpsRelay a via replacement for InfoRepo
-* Resolve remaining CMake issues
-  * Long-term solution for ACE
-  * Java builds
-  * Safety-profile builds
-* Finish XTypes/DynamicData
+  * Remove dependency on TAO
+    * Replace `tao_idl` with `opendds_idl`
+    * Make RtpsRelay a viable replacement for the InfoRepo
+  * Resolve remaining CMake issues
+    * Long-term solution for ACE
+    * Java builds
+    * Safety-profile builds
+  * Finish XTypes/DynamicData
+  * Transport framework refactoring
+    * RTPS UDP
+    * RTPS TCP
+    * Shared Memory
+    * In Memory
+  * Provide equivalent support for InfoRepo+TCP using the RtpsRelay and an RTPS+TCP transport 
+  * Move idl2jni to opendds_idl
+  * 4 to 5 Transition
+    * Remove InfoRepo
+    * Repository restructuring
+    * Move static discovery to another repository
+    * Move FACE 2.x to another repository
+* OpenDDS 5
+  * Discovery refactoring
