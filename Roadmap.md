@@ -31,7 +31,8 @@
     * Remove ITL
     * Remove Wireshark dissector
     * Repository restructuring
-    * Move static discovery to another repository
-    * Move FACE 2.x to another repository
 * OpenDDS 5
   * Discovery refactoring
+  * 5 to 6 transition
+    * Move static discovery to another repository
+    * Move FACE 2.x to another repository 
