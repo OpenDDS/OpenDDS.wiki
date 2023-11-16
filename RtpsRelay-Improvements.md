@@ -54,3 +54,17 @@ The inter-relay communication necessary to accomplish this will probably need to
 
 Second, consider a "relay assist" scenario where participants are using the RtpsRelay but can still exchange messages directly (or perhaps through ICE).
 This may result in a mode where the RtpsRelay only distributes SPDP messages.
+
+# Improve efficiency through batching
+
+The `handle_input` and `handle_output` methods in a handler process a single message.
+Processing a batch of messages would be more efficient as it would reduce the overhead for the reactor event loop.
+Ideally, the handlers would process until EWOULDBLOCK and not hold locks that block other threads.
+
+# Improve efficiency through multithreaded design
+
+The relay opens 3 pairs of sockets for horizontal/vertical SPDP/SEDP/DATA.
+There is input and output on each socket.
+Thus, the performance of the relay could improve by replacing the single thread with 12 threads dedicated to IO.
+The possible drawback is contention between the threads since there are many shared data structures.
+This design would be synchronous and not use the reactor.
