@@ -27,6 +27,9 @@
   * Move idl2jni to opendds_idl
   * 4 to 5 Transition
     * Remove InfoRepo
+    * Remove TCP transport
+    * Remove ITL
+    * Remove Wireshark dissector
     * Repository restructuring
     * Move static discovery to another repository
     * Move FACE 2.x to another repository
