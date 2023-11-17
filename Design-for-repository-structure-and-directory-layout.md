@@ -195,3 +195,154 @@ The intent of the inspect tool is to serve as a debugging aide.  Consequently, i
 * Bench
 * Shapes Demo
 * Static Discovery and FACE Transport Services (single repository but each can be used independently)  ->  name? opendds-face
+
+# Directory Layout
+
+Moving files around creates a problem with respect to pulling in changes from 3.x.  Thus, these changes should probably be delayed to avoid these complications.
+
+The proposal is to:
+1. Factor each library and tool (or tool suite) in a top-level directory.
+2. The directory structure is
+   * OpenDDS/Dir/
+     * include/OpenDDS/*.h
+     * src/*.h *.cpp
+     * docs
+     * unit-tests
+     * integration-tests
+     * stress-tests
+     * micro-benchmarks
+     * ...
+3. Compiled libraries will still be placed in $DDS_ROOT/lib
+4. Compiled binaries will still be placed in $DDS_ROOT/bin
+The install process will copy headers from the include directories, e.g., DdsSecurityLib/include/OpenDDS/Foo.h -> /usr/local/include/OpenDDS/Foo.h.
+   * This implies that the different libraries should have uniquely named public headers.  If possible, CMake will check this constraint.  Otherwise, the lint script will be extended with this functionality.
+6. Libraries, tools, plugins, etc. should be renamed for consistency.
+   * Transports should end in TransportLib.
+   * Discoveries should end in DiscoveryLib.
+   * Libraries should end in Lib.
+7. Rename files for consistency
+   * TODO:  Determine the proper use of CamelCase, ACE_Case, snake_case, etc.
+8. This structure makes it possible to add and remove modules.
+
+Here is a proposed list of top-level directories.  Some of these might not exist after actions from the first section are accomplished.
+
+* RtpsRelay
+  * RtpsRelayLib (tools/dds/rtpsrelaylib)
+  * RtpsRelay (tools/rtpsrelay)
+* Inspect (tools/inspect)
+* Deps
+  * rapidjson (tools/rapidjson)
+* scripts (tools/scripts)
+* performance-tests (performance-tests)
+* OpenDDSIdl (dds/idl)
+* RtpsUdpTransportLib (dds/DCPS/rtps_udp)
+* TcpTransportLib (dds/DCPS/transport/tcp)
+* ShmemTransportLib (dds/DCPS/transport/shmem)
+* DdsSecurityLib (dds/DCPS/security)
+* RtpsLib (dds/DCPS/RTPS [core library])
+* RtpsDiscoveryLib (dds/DCPS/RTPS [discovery])
+* IceLib (dds/DCPS/RTPS/ICE) ?
+* QosXmlLib (dds/DCPS/QOS_XML_Handler)
+* UtilLib (dds/DCPS [OpenDDS_Util.mpc]) - always static build
+* DcpsLib 
+* Examples
+  * Removed: Ishapes (examples/DCPS/ishapes)
+  * DistributedContent (examples/DCPS/DistributedContent)
+  * Removed: MessengerImr (examples/DCPS/Messenger_Imr)
+  * Removed: MessengerIogrImr (examples/DCPS/Messenger_IOGR_Imr)
+  * StockQuoter (examples/DCPS/IntroductionToOpenDDS)
+  * Messenger (DevGuideExamples/DCPS/Messenger)
+  * MinimalMessenger (DevGuideExamples/DCPS/Messenger.minimal)
+  * ZeroCopyMessenger (DevGuideExamples/DCPS/Messenger_ZeroCopy)
+  * Removed: FaceMessenger (DevGuideExmaples/FACE/Simple)
+
+Top-level CMakeLists.txt builds
+* libOpenDDS.so - potentially shared library containing code from:
+  * DcpsLib
+  * RtpsUdpTransportLib
+  * DdsSecurityLib
+  * RtpsLib
+  * RtpsDiscoveryLib
+  * IceLib
+  * QosXmlLib
+  * UtilLib
+
+Namespaces: a static library can have multiple namespaces but each (leaf) namespace belongs to a single library
+* DDS
+  * XTypes
+* OpenDDS
+  * Util
+  * DCPS
+  * Transport
+  * Discovery
+  * RTPS
+
+The following are moved or removed:
+* IntermediateTypeLang(Lib) (tools/IntermediateTypeLang)
+* InfoRepoDump (tools/dcpsinfo_dump) could also be packed with InfoRepo
+* WiresharkDissector (tools/dissector)
+* ExcelRTD (tools/excelRTD)
+* Modeling (tools/modeling)
+* Monitor (tools/monitor)
+* MonitorLib (dds/monitor)
+* Repoctl (tools/repoctl)
+* integration-tests/ (tests)
+* stress-tests/ (tests/stress-tests)
+* unit-tests/ (tests/unit-tests)
+* Idl2jniRuntimeLib (java/idl2jni/runtime)
+* Idl2jni (java/idl2jni/codegen)
+* idl2jniCorbaLib (java/idl2jni/corba)
+* DcpsJavaLib (/java/dds)
+* TaoJavaLib (/java/tao)
+* JmsLib (/java/jms)
+* FaceLib (FACE, dds/FACE)
+* MulticastTransportLib (dds/DCPS/transport/multicast)
+* UdpTransportLib (dds/DCPS/transport/udp)
+* InfoRepoDiscoveryLib (dds/DCPS/InfoRepoDiscovery)
+* CorbaLib (dds/CORBA/tao)
+* InfoRepo (dds/InfoRepo)
+
+The cmake and etc directories will be left alone unless there is a good reason to modify them.  The docs directory should be tidied up and distributed among the modules (this may not be feasible based on the limitation of Sphinx).  A top-level docs directory should still exist for general guidelines, procedures, etc.
+
+## From Fred
+
+Here are some of my thoughts:
+
+* Put all of the source for the core libraries and programs into one directory and organize it by those libraries and programs. This means breaking up DDS_ROOT/dds. The current structure puts almost everything somewhere in dds/DCPS even if it’s not part of the DCPS library. This might or might not include the Java part of OpenDDS if we’re not moving it to its own repo.
+* This is somewhat separate from the previous point, but very related: I’d like includes to be more logical. Although it’s unlikely, this would help avoid something like the the VERSION file conflicting with #include <version>  again. Another reason is[ avoiding using “dds” as the base include directory.](https://github.com/objectcomputing/OpenDDS/discussions/2160) I’m not sure what that would necessarily look like though. Part of this will probably come free with organizing the headers by the libraries they go with. We could include the whole core source directory, the individual library directories, or we could include a subdirectory inside the library directory.
+  * The “most proper” solution to the VERSION/#include <version> issue would be separate include directories that other projects have. It would also help with another issue I think OpenDDS has, which is that it exposes basically all of its innards in its headers. A separate include directory would also probably be annoying to deal with.
+* This might be a bit off topic, but something that has bugged me for a while is the consistency of library names. In OpenDDS_FACE and libOpenDDS_QOS_XML_XSC_Handler acronyms are capitalized, while they aren’t in all the other library names. After OpenDDS_ camel case with no underscore is used except in OpenDDS_QOS_XML_XSC_Handler and OpenDDS_Rtps_Udp. I don’t really have a strong opinion on what they should be, but they should probably be consistent. One suggestion I do have is for the discovery libraries to be suffixed with “Discovery” (InfoRepo already is, though I guess that’s to help distinguish itself from the other InfoRepo libraries) and transport libraries to be suffixed with “Transport”.
+* If they’re going to live in the repo, put all third party dependencies in a single top-level directory. This has similar rationale as the core source directory and that’s declaring everything upfront.
+* Merge DevGuideExamples and examples and maybe see if we can remove some of that content if it’s not relevant anymore in v4.
+* This is one possible example:
+  * src or source (Here I was thinking that this directory is what’s passed to -I, but as I mentioned before this could work differently and we could drop the OpenDDS_ prefix)
+    * OpenDDS_Dcps
+    * OpenDDS_RtpsDiscovery
+    * OpenDDS_RtpsUdpTransport
+    * OpenDDS_Face (If it’s staying)
+    * opendds_idl
+    * ...
+  * deps or third-party
+    * ACE_TAO
+    * googletest
+    * rapidjson
+    * ...
+  * examples
+    * DCPS
+      * Messenger
+      * ...
+    * ...
+  * tests
+    * integration-tests
+    * unit-tests
+    * stress-tests
+    * performance-tests (if not in separate repository)
+
+## From Adam
+In general I agree with what @Fred Hornsey commented on.  There are probably some details to work out on how to do the main source code directory layout.
+
+Also consider that we’d like to be able to merge code changes between v3 and v4.
+
+## From Fred
+
+If we use git mv it looks git can handle it to some extent according to this[ stack overflow answer](https://stackoverflow.com/a/35424721/9189546). I don’t know if the unit of the config value they mention is in just renames or commits in general though.
