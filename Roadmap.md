@@ -11,6 +11,8 @@
     * Remove JMS support
     * Remove modeling SDK
     * C++ version and compiler upgrade
+    * Make RTPS default transport
+    * Make RTPS default discovery
 * OpenDDS 4
   * Remove dependency on TAO
     * Replace `tao_idl` with `opendds_idl`
