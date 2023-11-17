@@ -1,3 +1,5 @@
+# On the Roadmap
+
 * OpenDDS 3
   * [Finish ConfigStore work](https://github.com/orgs/OpenDDS/projects/2)
   * 3 to 4 Transition
@@ -36,3 +38,7 @@
   * 5 to 6 transition
     * Move static discovery to another repository
     * Move FACE 2.x to another repository 
+
+# Not on the Roadmap (yet)
+
+* Replace Qos_XML_Handler with a standard's based approach like DDS-XML or DDS-JSON
