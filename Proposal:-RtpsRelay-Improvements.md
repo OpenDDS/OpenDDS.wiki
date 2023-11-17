@@ -40,9 +40,15 @@ Along these lines, a participant in the relay domain could read and persist the 
   * When the Relay is shutting down
 
 # Implement "plugins" that allow cluster formation without the multicast repeater
- 
-The multicast repeater is clunky from an operations perspective.
-The same functionality should be implemented in the RtpsRelay to simplify deployment.
+
+Our current approach to running OpenDDS with RTPS in the cloud and other environments where SPDP doesn’t work is to run the InfoRepo or RtpsRelay.
+The RtpsRelay itself needs help from the multicast repeater to form a cluster.
+A cleaner approach that simplifies deployment would be to create a set of Discovery Helper plugins that can either help or replace SPDP.
+The first four should be helpers for the following environments:
+* GCP
+* Azure
+* AWS
+* Kubernetes
 
 # Cluster federation
 
