@@ -346,3 +346,32 @@ Also consider that we’d like to be able to merge code changes between v3 and v
 ## From Fred
 
 If we use git mv it looks git can handle it to some extent according to this[ stack overflow answer](https://stackoverflow.com/a/35424721/9189546). I don’t know if the unit of the config value they mention is in just renames or commits in general though.
+
+# Multi-repository Design
+
+A possibility that has not been explored or analyzed is that of a multi-repository design.
+
+In this design, there is a core repository consisting of
+* common utilities
+* InternalDataWriters and InternalDataReaders
+* DCPS spec implementation (DW/DR/QoS)
+* IDL backend
+* Submodules:
+  * ACE/ACE-like
+  * IDL frontend
+
+There would then be an integration repository consisting of
+* Submodule: Core
+* Scripts for getting other modules integrated (configure)
+* Scripts for testing multiple repositories
+
+There would then be additional repositories:
+* RTPS repository
+  * Includes DDS Security
+* Java bindings repository
+  * IDL backend
+
+Open questions include
+* How to handle common dependencies (for example, 2 different repos that need an XML parser, gtest)?
+  * use something like Conan/vcpkg
+  * Make these go through the Core repository
