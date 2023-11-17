@@ -73,3 +73,9 @@ User config - defaults, custom binding, tree of objects
 * Factor out RTPS primitives (data structures, algorithms) so they can be tested
 * Use this library to construct an RTPS module that is both a transport and a discovery
   * Use Internal DDS to decouple
+
+# In-Memory Transport
+
+* Implement an In-Memory Transport
+* All participants must be in the same process
+* Primary use is testing but 1) it could be used in production and 2) it serves as a reference example for implementing a transport
