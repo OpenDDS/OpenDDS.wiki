@@ -66,4 +66,10 @@ User config - defaults, custom binding, tree of objects
 * How does the design diagram change for: 
   * Multiple participants
   * Dynamic transports (via netlink or configuration or ?); multiple paths for a given DW/DR
-  * Underlying transports are both reliable and unreliable (tcp, udp) - are Heartbeats sent to tcp?
+  * Underlying transports are both reliable and unreliable (tcp, udp) - are Heartbeats sent to TCP?
+
+# RTPS Consolidation
+
+* Factor out RTPS primitives (data structures, algorithms) so they can be tested
+* Use this library to construct an RTPS module that is both a transport and a discovery
+  * Use Internal DDS to decouple
