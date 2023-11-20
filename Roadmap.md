@@ -17,13 +17,13 @@
       * `DDS_*VERSION` macros
       * Deprecated CMake options and behavior like passing C/C++ to `opendds_target_sources`.
       * `DomainRepoKey`, `RepositoryKey`, `SpdpRtpsRelayBeaconPeriod`, and `passive_connect_duration` config options
-      * `#pragma DCPS_DATA_TYPE`, `#pragma DCPS_DATA_KEY`, and `--no-dcps-data-type-warnings` (?)
+      * `#pragma DCPS_DATA_TYPE`, `#pragma DCPS_DATA_KEY`, and `--no-dcps-data-type-warnings`
     * Remove support for CMake 3.3
     * Release branching and tagging:
       * Change release tagging from `DDS-X.Y[.Z]` to `vX.Y.Z`
       * Add stable major and minor release branches: `vX` and `vX.Y`
     * Rename classes using ACE_Case to CamelCase
-    * Replace macro singleton accessors like `TheParticipantFactory*`
+    * Replace macros in user API like `TheParticipantFactory*` and `*_QOS_DEFAULT`
 * OpenDDS 4
   * Remove dependency on TAO
     * Replace `tao_idl` with `opendds_idl`
