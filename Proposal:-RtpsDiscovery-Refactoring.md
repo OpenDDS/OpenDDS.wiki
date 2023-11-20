@@ -89,7 +89,7 @@ Spdp and Sedp have the responsibility of managing the BITs for the participant. 
 
 # Development Plan
 
-## Refactor and Unit Test ICE (see [Proposal: Refactor ICE](https://github.com/OpenDDS/OpenDDS/wiki/Proposal:-Refactor-ICE)
+## Refactor and Unit Test ICE (see [Proposal: Refactor ICE](https://github.com/OpenDDS/OpenDDS/wiki/Proposal:-Refactor-ICE))
 
 ICE has three interfaces: Endpoint, AgentInfoListener, Agent. The goal is to eliminate Endpoint and AgentInfoListener. Most of the existing methods in Agent will be removed and replaced with getters for InternalTopics. The interfaces will be broken up into the following InternalTopics:
 
