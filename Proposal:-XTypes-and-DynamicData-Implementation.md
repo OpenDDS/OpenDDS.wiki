@@ -1,6 +1,37 @@
+# Make `DynamicDataXcdrReadImpl` take buffers from assignable types
+
+## Problem
+
+Instances of `DynamicDataXcdrReadImpl` are constructed with a DynamicType which is the type of the local reader.
+They are also constructed with a buffer containing the marshaled sample from the writer.
+The writer may be using a different but assignable type.
+If the type used by the writer is not exactly the same as the reader, the `DynamicDataXcdrReadImpl` instance will return incorrect values.
+
+## Objective
+
+Make `DynamicDataXcdrReadImpl` behave correctly when the data is from an assignable but not type identical writer.
+
+## Option 1
+
+Rely only on the local DynamicType but inspect the buffer to accommodate differences.
+We need to understand if this is possible and, if so, how difficult it is.
+If it is too difficult, then Option 2 will be pursued.
+
+## Option 2
+
+Rely on the local DynamicType and remote MinimalTypeObject.
+The MinimalTypeObject should always be available and may provide the additional leverage needed to demarshall the buffer.
+
+## Testing
+
+There should be three tests for DynamicDataXcdrReadImpl:
+1. Construct with a buffer from an identical type.  All data in the sample should read without errors.
+2. Construct with a buffer from an assignable but not identical type.  All data in the sample should read without errors.
+3. Construct with a buffer from a non-assignable type.  Some of the data should have read errors.
+
 # Implement a common test harness for all DynamicData implementations
 
-Implement a common test harness that can be used against all DynamicData implementation to ensure that they are complete and operate the same with respect to each other.
+Implement a common test harness that can be used against all DynamicData implementations to ensure that they are complete and operate the same with respect to each other.
 
 # Only Generate CompleteTypeObjects
 
