@@ -11,16 +11,10 @@ If the type used by the writer is not exactly the same as the reader, the `Dynam
 
 Make `DynamicDataXcdrReadImpl` behave correctly when the data is from an assignable but not type identical writer.
 
-## Option 1
+## Approach
 
-Rely only on the local DynamicType but inspect the buffer to accommodate differences.
-We need to understand if this is possible and, if so, how difficult it is.
-If it is too difficult, then Option 2 will be pursued.
-
-## Option 2
-
-Rely on the local DynamicType and remote MinimalTypeObject.
-The MinimalTypeObject should always be available and may provide the additional leverage needed to demarshall the buffer.
+Initialize `DynamicDataXcdrReadImpl` with the DynamicType of the remote writer.
+This will require a change to discovery so that DynamicReaders can only associate if complete type objects are available.
 
 ## Testing
 
