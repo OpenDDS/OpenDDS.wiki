@@ -37,6 +37,20 @@ We would need to test and fill in gaps.
 
 # [openddssharp](https://github.com/jmmorato/openddsharp)
 
-???
+See https://github.com/jmmorato/openddsharp/discussions/215 for complete details.
+Action items from @jmmorato
+
+Based on that, here a short list that came to my mind of the work expected to support the optional feature in OpenDDSharp:
+
+* Migrate OpenDDSharp to the latest OpenDDS version.
+  * I foresee some breaking changes due to the ConfigStore modifications in OpenDDS.
+* Ensure using the correct C++ bindings (11/17) when generating the OpenDDS project for the data types
+* Ensure JSON writers and JSON readers support optional feature in OpenDDS and OpenDDSharp
+  * The implementation of the binding using CDR serialization is planned for future work in OpenDDSharp, similar requirement would be needed to support optional feature
+  * The implementation of the binding using DynamicData is planned for future work in OpenDDSharp, similar requirement would be needed to support optional feature
+* Provide a new C# OpenDDSharp.Omg.Types.OptionalAttribute
+* Modify openddsharp_idl code generator to support nullable value types as described in the mapping documentation
+* Unit Test optional feature code generation and publication/subcription
+* Update IDL documentation
 
 
