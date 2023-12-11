@@ -15,8 +15,8 @@ Make `DynamicDataXcdrReadImpl` behave correctly when the data is from an assigna
 
 ### Approach
 
-Initialize `DynamicDataXcdrReadImpl` with the DynamicType of the remote writer.
-This will require a change to discovery so that DynamicReaders can only associate if complete type objects are available.
+Initialize `DynamicDataXcdrReadImpl` with the DynamicType of the local writer.
+Assume that the serialized data is from an assignable type.
 
 ### Testing
 
