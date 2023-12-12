@@ -1,3 +1,15 @@
+# Replace horizontal ports with topics
+
+Converting the horizontal ports to topics solves two problems.
+First, the header that is added to the horizontal messages would no longer cause issues where large messages result in UDP fragmentation which is not universally supported.
+Instead, the header + message would be subject to fragmentation at the RTPS level.
+Second, DDS security can be applied to the horizontal messages which would allow RtpsRelay instances to communicate over untrusted networks.
+
+The horizontal ports can be replaced with DDS topics.
+Each instance would create a topic and reader for receiving.
+Each instance would create multiple topics and writers for sending.
+Alternatively, publisher-side content filtering would make this relatively simple.
+
 # Combine Ports
 
 The use of three ports for SPDP, SEDP, and DATA complicate the implementation and deployment of the RtpsRelay.
