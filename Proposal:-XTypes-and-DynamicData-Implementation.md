@@ -442,6 +442,12 @@ This is necessary because TryConstruct needs to be evaluated to see if the sampl
 `Create_sample` can be implemented by mounting a DynamicData over the C++ object and then copying from DynamicData to DynamicData.
 `Create_dynamic_sample` can be implemented by mounting a DynamicData over the C++ object and then cloning it.
 
+See #4373
+
+## Allow using `DynamicData` in Java
+
+Currently `DynamicData.idl` isn't included in the Java build and adding it causes idl2jni to fail because valuetypes aren't implemented.
+
 ## Summary
 
 This work would reduce the cost of maintenance by standardizing on certain interfaces (ValueReader, ValueWriter, DynamicType, and DynamicData) and eliminating duplicate code.  It ensures that XType-related concerns are implemented or conscientiously ignored throughout the serialization and deserialization code.  It explores the following dimensions of serialization:
