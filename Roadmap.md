@@ -11,6 +11,7 @@
   * Remove JMS support
   * Remove modeling SDK
   * C++ version and compiler upgrade
+  * Update GoogleTest submodule past 1.8 once C++03 support is dropped.
   * Make RTPS default transport
   * Make RTPS default discovery
   * Remove currently deprecated elements:
