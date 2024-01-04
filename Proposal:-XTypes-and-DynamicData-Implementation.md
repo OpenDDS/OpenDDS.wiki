@@ -1,3 +1,8 @@
+# Implement Simple MemberDescriptor for ValueWriter/ValueReader
+
+Currently, ValueWriter/ValueReader take a DDS::MemberDescriptor which is overkill.
+Implement a simpler version that only has the required information.
+
 # Consolidate `DynamicDataXcdrReadImpl`
 
 ## Make `DynamicDataXcdrReadImpl` take buffers from assignable types
