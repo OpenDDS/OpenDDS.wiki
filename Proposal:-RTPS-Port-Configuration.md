@@ -1,0 +1,41 @@
+# Problem
+
+Users would like to control the ports used by OpenDDS to make firewall configuration easier.
+
+# Analysis
+
+This analysis assumes that multicast is used for SEDP and the transport.
+
+The local port for SPDP can be set using the `SpdpLocalAddress` configuration value, e.g., `SpdpLocalAddress=9876` causes it to use port 9876.  Otherwise, the port is determined using the formula `PB + DB * domainId + D1 + PG * participantId`.  More specifically, OpenDDS attempts to open the computed port for increasing values of `participantId` until an open port is found.
+
+Likewise, the local port for SEDP can be set using the `SedpLocalAddress` configuration value.  Otherwise, the SEDP port is random.
+
+The local port for the transport can be set using the `local_address` configuration, e.g., `local_address=7654` causes it to use port 7654.  Otherwise, the port is random.
+
+Setting the ports this way would require that each participant have an `[rtps_discovery]` section and a rtps_udp `[transport]` section.
+
+The port for the SPDP multicast address cannot be set explicitly.  However, it can be manipulated through the `PB`, `DG`, and `D0` configuration values.  The formula for the port is `PB + DG * domainId + D0`.  The multicast address can be set explicitly using `InteropMulticastOverride`.
+
+The port for the SEDP multicast address cannot be set explicitly.  However, it can be manipulated through the `PB`, `DG`, and `DX` configuration values.  The formula for the port is `PB + DG * domainId + DX`.  The multicast address can be set explicitly using `InteropMulticastOverride`, i.e., the address part for SEDP will be the same as SPDP.
+
+The multicast address and port for a transport can be set using `multicast_group_address`.
+
+The multicast addresses are configurable through the configuration templating/customization mechanism.
+
+While not entirely deterministic, the local port used for SPDP is predictable and already compatible with the templating mechanism.
+
+# Proposal
+
+Since the multicast addresses are configurable and SPDP ports are predictable, the main effort will be making the local SEDP and transport ports configurable.
+
+For the local SEDP port, we propose adding a new configuration variable `SedpPortMode=[random|sequential|probe]`.  `SedpLocalAddress` would take precedence if set.  The modes are as follows:
+* `random` - Use a random port (default).
+* `sequential` - Attempt to use SPDP port + 1.
+* `probe` - Probe for an open port using a formula similar to the one used for SPDP: `PB + DG * domainId + DY + PG * participantId` where the default value of `DY` is 11.  Assuming default values, this would cause the same behavior as sequential.
+All of the modes work with the templating mechanism.
+
+For the local transport port, we propose adding a new configuration variable `PortMode=[random|probe]`.  `local_address` would take precedence if set.  The modes are as follows:
+* `random` - Use a random port (default).
+* `probe` - Probe for an open port using a formula similar to the one used for SPDP: `TPB + TDG * domainId + TD1 + TPG * transportId`.
+All of the modes work with the templating mechanism.
+
