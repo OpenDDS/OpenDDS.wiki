@@ -8,9 +8,9 @@ This analysis assumes that multicast is used for SEDP and the transport.
 
 The local port for SPDP can be set using the `SpdpLocalAddress` configuration value, e.g., `SpdpLocalAddress=9876` causes it to use port 9876.  Otherwise, the port is determined using the formula `PB + DB * domainId + D1 + PG * participantId`.  More specifically, OpenDDS attempts to open the computed port for increasing values of `participantId` until an open port is found.
 
-Likewise, the local port for SEDP can be set using the `SedpLocalAddress` configuration value.  Otherwise, the SEDP port is random.
+Likewise, the local port for SEDP can be set using the `SedpLocalAddress` configuration value.  Otherwise, the SEDP port is assigned by the OS.
 
-The local port for the transport can be set using the `local_address` configuration, e.g., `local_address=7654` causes it to use port 7654.  Otherwise, the port is random.
+The local port for the transport can be set using the `local_address` configuration, e.g., `local_address=7654` causes it to use port 7654.  Otherwise, the port is assigned by the OS.
 
 Setting the ports this way would require that each participant have an `[rtps_discovery]` section and a rtps_udp `[transport]` section.
 
