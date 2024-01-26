@@ -52,7 +52,7 @@ PG=3
 D1=10
 D2=11
 
-[transport/myrtps]
+[transport_template/myrtps]
 transport_type=rtps_udp
 PortMode=probe
 PB=7400
