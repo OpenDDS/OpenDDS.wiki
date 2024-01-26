@@ -36,6 +36,39 @@ All of the modes work with the templating mechanism.
 
 For the local transport port, we propose adding a new configuration variable `PortMode=[random|probe]`.  `local_address` would take precedence if set.  The modes are as follows:
 * `random` - Use a random port (default).
-* `probe` - Probe for an open port using a formula similar to the one used for SPDP: `TPB + TDG * domainId + TD1 + TPG * transportId`.
+* `probe` - Probe for an open port using a formula similar to the one used for SPDP: `PB + DG * domainId + D3 + PG * transportId`.
 All of the modes work with the templating mechanism.
 
+# Example
+
+This example uses `probe` to allocate ports in blocks.
+
+```
+[rtps_discovery/mydiscovery]
+SedpPortMode=probe
+PB=7400
+DG=250
+PG=3
+D1=10
+D2=11
+
+[transport/myrtps]
+transport_type=rtps_udp
+PortMode=probe
+PB=7400
+DG=250
+PG=3
+D3=12
+```
+
+Recall that the formulas for local port assignment are
+* SPDP port = PB + DB * domainId + D1 + PG * participantId
+* SEDP port = PB + DB * domainId + D2 + PG * participantId
+* DATA port = PB + DB * domainId + D3 + PG * participantId
+
+| Domain        | Participant   | SPDP port | SEDP port | DATA port |
+| ------------- | ------------- | --------- | --------- | --------- |
+| 0             | 0             | 7410      | 7411      | 7412      |
+| 0             | 1             | 7413      | 7414      | 7415      |
+| 1             | 0             | 7660      | 7661      | 7662      |
+| 1             | 1             | 7663      | 7664      | 7665      |
