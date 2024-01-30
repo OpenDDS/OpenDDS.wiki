@@ -1,0 +1,1 @@
+Develop custom actions for GHA and use those to drastically simplify the build and test YAML.
