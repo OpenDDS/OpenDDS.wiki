@@ -2,14 +2,15 @@
 
 * OpenDDS 3.27
   * User can receive a dynamic data sample, modify it, and send it
-  * Additional CMake support
-  * XCDR ValueWriter
+  * Finish at least some subset of [planned CMake improvments](https://github.com/OpenDDS/OpenDDS/pull/4374)
+  * [XCDR ValueWriter](https://github.com/OpenDDS/OpenDDS/pull/4392/files)
+  * DevGuide Config work
+  * [`create_sample` and `create_dynamic_sample`](https://github.com/OpenDDS/OpenDDS/pull/4373)
 * OpenDDS 3.28
-  * @optional support
-  * map support
+  * [@optional support](https://github.com/OpenDDS/OpenDDS/pull/4364)
+  * [map support](https://github.com/OpenDDS/OpenDDS/pull/3603)
   * [Finish ConfigStore work](https://github.com/orgs/OpenDDS/projects/2)
 * OpenDDS 4.0
-  * 64-bit Time_t
   * Remove UDP transport
   * Remove multicast transport
   * Remove monitor
@@ -32,6 +33,7 @@
     * Add stable major and minor release branches: `vX` and `vX.Y`
   * Rename classes using ACE_Case to CamelCase
   * Replace macros in user API like `TheParticipantFactory*` and `*_QOS_DEFAULT`
+  * [64-bit Time_t](https://github.com/OpenDDS/OpenDDS/pull/4425)
 * OpenDDS 4.x
   * Remove dependency on TAO
     * Replace `tao_idl` with `opendds_idl`
@@ -54,7 +56,7 @@
   * Remove ITL
   * Remove Wireshark dissector
   * Repository restructuring
-* OpenDDS 5
+* OpenDDS 5.x
   * Discovery refactoring
 * OpenDDS 6.0
   * Move static discovery to another repository
