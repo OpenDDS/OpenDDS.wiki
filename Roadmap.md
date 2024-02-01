@@ -7,8 +7,8 @@
   * DevGuide Config work
   * [`create_sample` and `create_dynamic_sample`](https://github.com/OpenDDS/OpenDDS/pull/4373)
 * OpenDDS 3.28
-  * [@optional support](https://github.com/OpenDDS/OpenDDS/pull/4364)
-  * [map support](https://github.com/OpenDDS/OpenDDS/pull/3603)
+  * [`@optional` support](https://github.com/OpenDDS/OpenDDS/pull/4364)
+  * [`map` support](https://github.com/OpenDDS/OpenDDS/pull/3603)
   * [Finish ConfigStore work](https://github.com/orgs/OpenDDS/projects/2)
 * OpenDDS 4.0
   * Remove UDP transport
@@ -31,9 +31,9 @@
   * Release branching and tagging:
     * Change release tagging from `DDS-X.Y[.Z]` to `vX.Y.Z`
     * Add stable major and minor release branches: `vX` and `vX.Y`
-  * Rename classes using ACE_Case to CamelCase
+  * Rename classes using `ACE_Case` to `CamelCase`
   * Replace macros in user API like `TheParticipantFactory*` and `*_QOS_DEFAULT`
-  * [64-bit Time_t](https://github.com/OpenDDS/OpenDDS/pull/4425)
+  * [64-bit `Time_t`](https://github.com/OpenDDS/OpenDDS/pull/4425)
 * OpenDDS 4.x
   * Remove dependency on TAO
     * Replace `tao_idl` with `opendds_idl`
