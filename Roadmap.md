@@ -1,8 +1,15 @@
 # On the Roadmap
 
-* OpenDDS 3
+* OpenDDS 3.27
+  * User can receive a dynamic data sample, modify it, and send it
+  * Additional CMake support
+  * XCDR ValueWriter
+* OpenDDS 3.28
+  * @optional support
+  * map support
   * [Finish ConfigStore work](https://github.com/orgs/OpenDDS/projects/2)
 * OpenDDS 4.0
+  * 64-bit Time_t
   * Remove UDP transport
   * Remove multicast transport
   * Remove monitor
