@@ -3,7 +3,7 @@
 * OpenDDS 3.27
   * User can receive a dynamic data sample, modify it, and send it
   * Finish at least some subset of [planned CMake improvments](https://github.com/OpenDDS/OpenDDS/pull/4374)
-  * [XCDR ValueWriter](https://github.com/OpenDDS/OpenDDS/pull/4392/files)
+  * [XCDR2 ValueWriter](https://github.com/OpenDDS/OpenDDS/pull/4421/files)
   * DevGuide Config work
   * [`create_sample` and `create_dynamic_sample`](https://github.com/OpenDDS/OpenDDS/pull/4373)
 * OpenDDS 3.28
