@@ -38,6 +38,7 @@
   * Remove dependency on TAO
     * Replace `tao_idl` with `opendds_idl`
     * Make RtpsRelay a viable replacement for the InfoRepo
+    * Provide equivalent support for InfoRepo+TCP using the RtpsRelay and an RTPS+TCP transport
   * Resolve remaining CMake issues
     * Long-term solution for ACE
     * Java builds
@@ -48,7 +49,6 @@
     * RTPS TCP
     * Shared Memory
     * In Memory
-  * Provide equivalent support for InfoRepo+TCP using the RtpsRelay and an RTPS+TCP transport 
   * Move idl2jni to opendds_idl
 * OpenDDS 5.0
   * Remove InfoRepo
