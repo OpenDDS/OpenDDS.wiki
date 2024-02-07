@@ -5,3 +5,5 @@ Consolidate error/warning processing between the new matrix (python) and the res
 Replace calls to mwc.pl to opendds-mwc.pl in build_and_test.yaml.
 
 Add badges for all important builds to scoreboard.
+
+Fix compiler warnings on the scoreboard.
