@@ -1,3 +1,8 @@
+# Secure the Relay Participant
+
+Apply DDS Security to the Relay Participant.
+The Application Participant is already set up for security.
+
 # Replace horizontal ports with topics
 
 Converting the horizontal ports to topics solves two problems.
