@@ -79,3 +79,16 @@ User config - defaults, custom binding, tree of objects
 * Implement an In-Memory Transport
 * All participants must be in the same process
 * Primary use is testing but 1) it could be used in production and 2) it serves as a reference example for implementing a transport
+
+# IPV6 Support
+
+The support for IPV6 should be considered and redesigned if necessary.
+One issue is that a build with IPV6 prefers IPV6 addresses.
+A host may have IPV6 addresses but routes may be missing or there may be other misconfiguration that prevents the system from working.
+Thus, at a minimum, OpenDDS should have a flag for enabling/disabling IPV6 at run-time.
+Support for determining if IPV6 is broken would be a bonus.
+
+Another angle to consider is configuration.
+For example, if a user specifies an address, can that address be IPV4, IPV6, or both?
+If both, then is it easy to understand for the user, and what challenges does it pose for the implementation?
+
