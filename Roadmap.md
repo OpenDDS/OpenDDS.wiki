@@ -50,6 +50,7 @@
     * Shared Memory
     * In Memory
   * Move idl2jni to opendds_idl
+  * Convert ParticipantLocationTopic and ConnectionRecord to internal DDS topics
 * OpenDDS 5.0
   * Remove InfoRepo
   * Remove TCP transport
