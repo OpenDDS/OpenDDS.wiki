@@ -1,0 +1,1 @@
+* Document the use of vars and other memory management concerns.
