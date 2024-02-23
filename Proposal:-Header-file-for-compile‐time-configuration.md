@@ -10,8 +10,8 @@ Users can configure OpenDDS using any of:
 1. CMake
 
 The results of configuration decisions made by the user are currently encoded in a number of files in different locations:
-1. MPC's default.features
-1. OpenDDS user_macros.GNU (if using gnuace)
+1. MPC's `default.features
+1. OpenDDS `user_macros.GNU` (if using gnuace)
 1. Generated makefiles/project files
 1. Options that impact ACE need to be in ACE's configuration files, or in MPC features which are common to ACE and OpenDDS
 1. Some options that don't impact ACE are put in ACE's configuration files anyway (not sure if that's still true)
@@ -46,9 +46,9 @@ Downside is that users doing manual configuration (includes some uses of autobui
 Option B: keep it optional
 
 Without depending on `__has_include`, the following scheme can allow it to be optional:
-* Put an empty OpenDDSConfig.h in the root of the repository
+* Put an empty `OpenDDSConfig.h` in the root of the repository
 * Add `$(DDS_ROOT)/dds/config` as an `-I` include path that appears before `$(DDS_ROOT)`
-* If the user doesn't have their own OpenDDSConfig.h on the include path, the one from `$(DDS_ROOT)` will be used
+* If the user doesn't have their own `OpenDDSConfig.h` on the include path, the one from `$(DDS_ROOT)` will be used
 
 **The config file will be required to make maintainability easier.**
 
@@ -61,6 +61,8 @@ Without depending on `__has_include`, the following scheme can allow it to be op
 ### Values
 
 After the config header is included, code can assume that each macro has the value 0 or 1.
+This is opposed to previous way macros where used, where macros are either defined or not defined to represent their value, then it's checked using some form of `defined`.
+Using always defined values of 0 or 1 means checking can directly use the preprocessor logic and it also results in more compatible code that  check for existence to determine if OpenDDS knows about the value in the first place.
 
 There may be some cases where more info than a bool is needed (for example, a version number).
 
@@ -68,7 +70,7 @@ There may be some cases where more info than a bool is needed (for example, a ve
 
 Changing existing macros to meet the naming convention needs to be done carefully to preserve compatibility with downstream code (applications or code in other repos).
 
-**Macros will be named `OPENDDS_CONFIG_*`.
+**Macros will be named `OPENDDS_CONFIG_` to differentiate them from existing macros**.
 
 ## Wrapper include file
 
@@ -79,14 +81,36 @@ This can help with backwards-compatibility for existing macros.
 
 ## Configuration options to migrate to the new scheme
 
-* DDS_HAS_MINIMUM_BIT
-* OPENDDS_NO_QUERY_CONDITION
-* OPENDDS_NO_CONTENT_FILTERED_TOPIC
-* OPENDDS_NO_MULTI_TOPIC
-* OPENDDS_NO_OWNERSHIP_PROFILE
-* OPENDDS_NO_OWNERSHIP_KIND_EXCLUSIVE
-* OPENDDS_NO_OBJECT_MODEL_PROFILE
-* OPENDDS_NO_PERSISTENCE_PROFILE
-* OPENDDS_SAFETY_PROFILE
-* OPENDDS_SECURITY
-* OPENDDS_HAS_CXX11
+| Existing | Proposed |
+| --- | --- |
+| `DDS_HAS_MINIMUM_BIT` | `OPENDDS_CONFIG_MINIMUM_BIT` |
+| `OPENDDS_NO_CONTENT_SUBSCRIPTION_PROFILE` | `OPENDDS_CONFIG_CONTENT_SUBSCRIPTION_PROFILE` |
+| `OPENDDS_NO_QUERY_CONDITION` | `OPENDDS_CONFIG_QUERY_CONDITION` |
+| `OPENDDS_NO_CONTENT_FILTERED_TOPIC` | `OPENDDS_CONFIG_CONTENT_FILTERED_TOPIC` |
+| `OPENDDS_NO_MULTI_TOPIC` | `OPENDDS_CONFIG_MULTI_TOPIC` |
+| `OPENDDS_NO_OWNERSHIP_PROFILE` | `OPENDDS_CONFIG_OWNERSHIP_PROFILE` |
+| `OPENDDS_NO_OWNERSHIP_KIND_EXCLUSIVE` | `OPENDDS_CONFIG_OWNERSHIP_KIND_EXCLUSIVE` |
+| `OPENDDS_NO_OBJECT_MODEL_PROFILE` | `OPENDDS_CONFIG_OBJECT_MODEL_PROFILE` |
+| `OPENDDS_NO_PERSISTENCE_PROFILE` | `OPENDDS_CONFIG_PERSISTENCE_PROFILE` |
+| `OPENDDS_SAFETY_PROFILE` | `OPENDDS_CONFIG_SAFETY_PROFILE` |
+| `OPENDDS_SECURITY` | `OPENDDS_CONFIG_SECURITY` |
+| `OPENDDS_HAS_CXX11` | `OPENDDS_CONFIG_CXX11` |
+| `OPENDDS_RAPIDJSON` | `OPENDDS_CONFIG_RAPIDJSON` |
+| `OPENDDS_USES_AUTO_STATIC_INCLUDES` | `OPENDDS_CONFIG_AUTO_STATIC_INCLUDES` |
+
+## Contents of Wrapper Config Header
+
+In addition to including the config header and defaulting the `OPENDDS_CONFIG_*` values, the wrapper file could do some addition things:
+
+* Basic consistency checks on the `OPENDDS_CONFIG_*` values.
+* From `Defintions.h`:
+  * As part of the `OPENDDS_CONFIG_*` values defaulting code:
+    * `OPENDDS_NO_CONTENT_SUBSCRIPTION_PROFILE`
+    * `OPENDDS_USES_AUTO_STATIC_INCLUDES`
+  * The `#include <tao/idl_features.h>` block, but it might need some tweaks to work properly in both C++ and IDL.
+* Define the old forms of the `OPENDDS_CONFIG_*` values for compatibility. For example:
+  ```c++
+  #if !OPENDDS_CONFIG_QUERY_CONDITION
+  #  define OPENDDS_NO_QUERY_CONDITION
+  #endif
+  ```
