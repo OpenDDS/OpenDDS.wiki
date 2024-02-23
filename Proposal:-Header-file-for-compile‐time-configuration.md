@@ -58,28 +58,25 @@ Without depending on `__has_include`, the following scheme can allow it to be op
 
 `OPENDDS_CONFIG_*` or `OPENDDS_USES_*` or `OPENDDS_HAS_*`
 
-### Values
+**Macros will be named `OPENDDS_CONFIG_` to differentiate them from existing macros**.
+
+### Value format
 
 After the config header is included, code can assume that each macro has the value 0 or 1.
 This is opposed to previous way macros where used, where macros are either defined or not defined to represent their value, then it's checked using some form of `defined`.
-Using always defined values of 0 or 1 means checking can directly use the preprocessor logic and it also results in more compatible code that  check for existence to determine if OpenDDS knows about the value in the first place.
+This has many advantages:
+- Using always defined values of 0 or 1 means checking can directly use the preprocessor logic.
+- It results in more downstream code that can check for existence to determine if OpenDDS knows about the value in the first place.
+- It will allow us to check for misspelled macro names if we can use `-Wundef` at some point.
 
 There may be some cases where more info than a bool is needed (for example, a version number).
 
 ### Compatibility
 
-Changing existing macros to meet the naming convention needs to be done carefully to preserve compatibility with downstream code (applications or code in other repos).
+Changing existing macros to meet the naming convention needs to be done carefully to preserve compatibility with downstream code (applications 
+or code in other repos).
 
-**Macros will be named `OPENDDS_CONFIG_` to differentiate them from existing macros**.
-
-## Wrapper include file
-
-A pattern used by ACE is to have a wrapper file that sets defaults.
-This can help with backwards-compatibility for existing macros.
-
-**OpenDDS will use a wrapper to provide default values if the user does not configure an option.**
-
-## Configuration options to migrate to the new scheme
+### Values to include
 
 | Existing | Proposed |
 | --- | --- |
@@ -98,7 +95,14 @@ This can help with backwards-compatibility for existing macros.
 | `OPENDDS_RAPIDJSON` | `OPENDDS_CONFIG_RAPIDJSON` |
 | `OPENDDS_USES_AUTO_STATIC_INCLUDES` | `OPENDDS_CONFIG_AUTO_STATIC_INCLUDES` |
 
-## Contents of Wrapper Config Header
+## Wrapper include file
+
+A pattern used by ACE is to have a wrapper file that sets defaults.
+This can help with backwards-compatibility for existing macros.
+
+**OpenDDS will use a wrapper to provide default values if the user does not configure an option.**
+
+### Contents
 
 In addition to including the config header and defaulting the `OPENDDS_CONFIG_*` values, the wrapper file could do some addition things:
 
@@ -108,9 +112,13 @@ In addition to including the config header and defaulting the `OPENDDS_CONFIG_*`
     * `OPENDDS_NO_CONTENT_SUBSCRIPTION_PROFILE`
     * `OPENDDS_USES_AUTO_STATIC_INCLUDES`
   * The `#include <tao/idl_features.h>` block, but it might need some tweaks to work properly in both C++ and IDL.
-* Define the old forms of the `OPENDDS_CONFIG_*` values for compatibility. For example:
+* Define the old forms of the `OPENDDS_CONFIG_*` values for user compatibility.
+  Maybe to be dropped in OpenDDS 4? For example:
+
   ```c++
   #if !OPENDDS_CONFIG_QUERY_CONDITION
   #  define OPENDDS_NO_QUERY_CONDITION
+  #elif defined OPENDDS_NO_QUERY_CONDITION
+  #  undef OPENDDS_NO_QUERY_CONDITION
   #endif
   ```
