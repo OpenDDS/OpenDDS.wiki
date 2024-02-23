@@ -122,3 +122,5 @@ In addition to including the config header and defaulting the `OPENDDS_CONFIG_*`
   #  undef OPENDDS_NO_QUERY_CONDITION
   #endif
   ```
+
+  An alternative would be to keep these definitions defined using `-D`. 
