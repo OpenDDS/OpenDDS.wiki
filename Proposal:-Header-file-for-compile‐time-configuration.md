@@ -30,7 +30,7 @@ The results of configuration decisions made by the user are currently encoded in
 
 The initial "build OpenDDS with CMake" effort resulted in a `.h.in` file committed to git which CMake transforms to a `.h` file.  This file currently doesn't contain any configuration options.  It defines a preprocessor macro which selectively enables the `OPENDDS_USES_AUTO_STATIC_INCLUDES` feature only when CMake is used as the build system.
 
-In https://github.com/OpenDDS/OpenDDS/pull/4482, this `.h.in` mechanism was generalized to work outside of CMake.  The same `.h.in` file is now read and processed by configure and CMake.  Assuming 4482 gets merged, the output file is `/dds/config/OpenDDSConfig.h`
+In https://github.com/OpenDDS/OpenDDS/pull/4482, this `.h.in` mechanism was generalized to work outside of CMake.  The same `.h.in` file is now read and processed by configure and CMake.  Assuming 4482 gets merged, the output file is `/dds/OpenDDSConfig.h`
 
 # Next steps and design decisions
 
