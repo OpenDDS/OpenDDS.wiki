@@ -50,6 +50,8 @@ Without depending on `__has_include`, the following scheme can allow it to be op
 * Add `$(DDS_ROOT)/dds/config` as an `-I` include path that appears before `$(DDS_ROOT)`
 * If the user doesn't have their own OpenDDSConfig.h on the include path, the one from `$(DDS_ROOT)` will be used
 
+**The config file will be required to make maintainability easier.**
+
 ## Names and values of preprocessor macros
 
 ### Names
@@ -66,10 +68,14 @@ There may be some cases where more info than a bool is needed (for example, a ve
 
 Changing existing macros to meet the naming convention needs to be done carefully to preserve compatibility with downstream code (applications or code in other repos).
 
+**Macros will be named `OPENDDS_CONFIG_*`.
+
 ## Wrapper include file
 
 A pattern used by ACE is to have a wrapper file that sets defaults.
 This can help with backwards-compatibility for existing macros.
+
+**OpenDDS will use a wrapper to provide default values if the user does not configure an option.**
 
 ## Configuration options to migrate to the new scheme
 
