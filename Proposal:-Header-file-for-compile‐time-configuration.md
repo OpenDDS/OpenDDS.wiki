@@ -1,6 +1,4 @@
-# Proposal: Header file for compile-time configuration
-
-## Background
+# Background
 
 For the sake of this discussion, a "configured" OpenDDS is ready to be built by some build system.  User options such as those listed on https://opendds.readthedocs.io/en/latest-release/devguide/building/index.html impact compile-time configuration.
 
@@ -18,24 +16,25 @@ The results of configuration decisions made by the user are currently encoded in
 1. Options that impact ACE need to be in ACE's configuration files, or in MPC features which are common to ACE and OpenDDS
 1. Some options that don't impact ACE are put in ACE's configuration files anyway (not sure if that's still true)
 
-## Goals
+# Goals
 
 * Wherever possible, centralize configuration options in a single file
   * The same file should be used for all configuration methods, platforms, build systems
-  * This will not be possible for options that impact the ACE build (xerces3)
+  * Options that impact the ACE build (xerces3) will need to also appear in ACE
+  * Options that determine which targets should be built need to be known to the build system
 * The file should be a preprocessor header since that format is common and easily understood
   * This header should only have preprocessor directives (and comments)
   * A preprocessor header that doesn't `#include` other headers that have C/C++ declarations can be `#include`d from IDL
 
-## Progress
+# Progress
 
 The initial "build OpenDDS with CMake" effort resulted in a `.h.in` file committed to git which CMake transforms to a `.h` file.  This file currently doesn't contain any configuration options.  It defines a preprocessor macro which selectively enables the `OPENDDS_USES_AUTO_STATIC_INCLUDES` feature only when CMake is used as the build system.
 
 In https://github.com/OpenDDS/OpenDDS/pull/4482, this `.h.in` mechanism was generalized to work outside of CMake.  The same `.h.in` file is now read and processed by configure and CMake.  Assuming 4482 gets merged, the output file is `/dds/config/OpenDDSConfig.h`
 
-## Next steps and design decisions
+# Next steps and design decisions
 
-### Optional or required?
+## Optional or required?
 
 Currently OpenDDSConfig.h is optionally `#include`d from Definitions.h using `__has_include` (C++17) if the compiler supports it.
 With expanded use of OpenDDSConfig.h, it needs to work on all supported compilers.
@@ -51,21 +50,37 @@ Without depending on `__has_include`, the following scheme can allow it to be op
 * Add `$(DDS_ROOT)/dds/config` as an `-I` include path that appears before `$(DDS_ROOT)`
 * If the user doesn't have their own OpenDDSConfig.h on the include path, the one from `$(DDS_ROOT)` will be used
 
-### Names and values of preprocessor macros
+## Names and values of preprocessor macros
 
-Names
+### Names
 
 `OPENDDS_CONFIG_*` or `OPENDDS_USES_*` or `OPENDDS_HAS_*`
 
-Values
+### Values
 
 After the config header is included, code can assume that each macro has the value 0 or 1.
 
 There may be some cases where more info than a bool is needed (for example, a version number).
 
-### Wrapper include file
+### Compatibility
 
-A pattern used by ACE is to have a wrapper file that sets defaults.  That may be useful here.
+Changing existing macros to meet the naming convention needs to be done carefully to preserve compatibility with downstream code (applications or code in other repos).
 
-### Configuration options to migrate to the new scheme
+## Wrapper include file
 
+A pattern used by ACE is to have a wrapper file that sets defaults.
+This can help with backwards-compatibility for existing macros.
+
+## Configuration options to migrate to the new scheme
+
+* DDS_HAS_MINIMUM_BIT
+* OPENDDS_NO_QUERY_CONDITION
+* OPENDDS_NO_CONTENT_FILTERED_TOPIC
+* OPENDDS_NO_MULTI_TOPIC
+* OPENDDS_NO_OWNERSHIP_PROFILE
+* OPENDDS_NO_OWNERSHIP_KIND_EXCLUSIVE
+* OPENDDS_NO_OBJECT_MODEL_PROFILE
+* OPENDDS_NO_PERSISTENCE_PROFILE
+* OPENDDS_SAFETY_PROFILE
+* OPENDDS_SECURITY
+* OPENDDS_HAS_CXX11
