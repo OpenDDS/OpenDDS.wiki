@@ -10,7 +10,7 @@ Users can configure OpenDDS using any of:
 1. CMake
 
 The results of configuration decisions made by the user are currently encoded in a number of files in different locations:
-1. MPC's `default.features
+1. MPC's `default.features`
 1. OpenDDS `user_macros.GNU` (if using gnuace)
 1. Generated makefiles/project files
 1. Options that impact ACE need to be in ACE's configuration files, or in MPC features which are common to ACE and OpenDDS
@@ -111,7 +111,7 @@ In addition to including the config header and defaulting the `OPENDDS_CONFIG_*`
   * As part of the `OPENDDS_CONFIG_*` values defaulting code:
     * `OPENDDS_NO_CONTENT_SUBSCRIPTION_PROFILE`
     * `OPENDDS_USES_AUTO_STATIC_INCLUDES`
-  * The `#include <tao/idl_features.h>` block, but it might need some tweaks to work properly in both C++ and IDL.
+  * The [`#include <tao/idl_features.h>` block](https://github.com/OpenDDS/OpenDDS/blob/1c229557abf68bc70926c7dcad1be1e3902697ac/dds/DCPS/Definitions.h#L86-L92), but it would need some tweaks to work properly in both C++ and IDL. See [here](https://github.com/DOCGroup/ACE_TAO/blob/d055988bd78983e7a2fcb4355fae8774f358993c/TAO/tao/idl_features.h#L7-L29) for details.
 * Define the old forms of the `OPENDDS_CONFIG_*` values for user compatibility.
   Maybe to be dropped in OpenDDS 4? For example:
 
