@@ -78,10 +78,10 @@ or code in other repos).
 
 ### Values to include
 
-| Existing | Proposed |
-| --- | --- |
-| `DDS_HAS_MINIMUM_BIT` | `OPENDDS_CONFIG_BUILT_IN_TOPICS` |
-| `OPENDDS_NO_CONTENT_SUBSCRIPTION_PROFILE` | `OPENDDS_CONFIG_CONTENT_SUBSCRIPTION_PROFILE` |
+| Existing | Proposed | Notes |
+| --- | --- | --- |
+| `DDS_HAS_MINIMUM_BIT` | `OPENDDS_CONFIG_BUILT_IN_TOPICS` | inverted logic |
+| `OPENDDS_NO_CONTENT_SUBSCRIPTION_PROFILE` | `OPENDDS_CONFIG_CONTENT_SUBSCRIPTION_PROFILE` | see below |
 | `OPENDDS_NO_QUERY_CONDITION` | `OPENDDS_CONFIG_QUERY_CONDITION` |
 | `OPENDDS_NO_CONTENT_FILTERED_TOPIC` | `OPENDDS_CONFIG_CONTENT_FILTERED_TOPIC` |
 | `OPENDDS_NO_MULTI_TOPIC` | `OPENDDS_CONFIG_MULTI_TOPIC` |
@@ -93,9 +93,9 @@ or code in other repos).
 | `OPENDDS_SECURITY` | `OPENDDS_CONFIG_SECURITY` |
 | `OPENDDS_HAS_CXX11` | `OPENDDS_CONFIG_CXX11` |
 | `OPENDDS_RAPIDJSON` | `OPENDDS_CONFIG_RAPIDJSON` |
-| `OPENDDS_USES_AUTO_STATIC_INCLUDES` | `OPENDDS_CONFIG_AUTO_STATIC_INCLUDES` |
+| `OPENDDS_USES_AUTO_STATIC_INCLUDES` | `OPENDDS_CONFIG_AUTO_STATIC_INCLUDES` | not user-configurable |
 
-These all match [CMake feature names](https://github.com/OpenDDS/OpenDDS/blob/d139fe743445fa144a1eae230d5a2da704a8b692/cmake/init.cmake#L119-L135) expect for `CONTENT_SUBSCRIPTION_PROFILE`. It's `CONTENT_SUBSCRIPTION` ultimately because that's what the configure script option name is.
+These all match [CMake feature names](https://github.com/OpenDDS/OpenDDS/blob/d139fe743445fa144a1eae230d5a2da704a8b692/cmake/init.cmake#L119-L135) except for `CONTENT_SUBSCRIPTION_PROFILE`. It's `CONTENT_SUBSCRIPTION` ultimately because that's what the configure script option name is.
 
 ## Wrapper include file
 
