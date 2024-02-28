@@ -1,10 +1,10 @@
 # Goals and Assumptions
 
 Goals, in no particular order
-* Performance
-* Conformance
-* Maintainability
-* Extensibility
+* Performance - throughput, latency
+* Conformance - with RTPS and other specs (STUN/ICE)
+* Maintainability - how easily can the code be tested
+* Extensibility - what is the burden of adding a new "transport" to the framework?
 
 Assumptions
 * RTPS is fundamental to OpenDDS v4
