@@ -66,8 +66,8 @@ After the config header is included, code can assume that each macro has the val
 This is opposed to previous way macros where used, where macros are either defined or not defined to represent their value, then it's checked using some form of `defined`.
 This has many advantages:
 - Using always defined values of 0 or 1 means checking can directly use the preprocessor logic.
-- It results in more downstream code that can check for existence to determine if OpenDDS knows about the value in the first place.
-- It will allow us to check for misspelled macro names if we can use `-Wundef` at some point.
+- It results in downstream code that can check for existence to determine if OpenDDS knows about the value in the first place. This will make writing backwards compatible code easier.
+- It will allow us to check for misspelled or removed macro names if we can use `-Wundef` at some point.
 
 There may be some cases where more info than a bool is needed (for example, a version number).
 
