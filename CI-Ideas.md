@@ -1,3 +1,8 @@
+We need to add a wide character Windows build.
+Based on recent experience, such a build cannot include support for xerces/XML.
+Also, `build_and_test.yml` is at a file limit size for GHA.
+We will need to break it apart or simplify it before adding new builds.
+
 Develop custom actions for GHA and use those to drastically simplify the build and test YAML.
 
 Consolidate error/warning processing between the new matrix (python) and the rest of the scoreboard (perl).
