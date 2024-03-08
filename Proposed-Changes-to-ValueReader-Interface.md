@@ -64,7 +64,15 @@ Some methods need to change to support XCDR2.
 bool begin_struct(Extensibility extensibility);
 bool begin_union(Extensibility extensibility);
 bool begin_array(XTypes::TypeKind elem_kind);
-bool begin_sequence(XTypes::TypeKind elem_kind, ACE_CDR::ULong& length);
+bool begin_sequence(XTypes::TypeKind elem_kind);
 ```
 `begin_struct` and `begin_union` receive the `Extensibility` of the type so that they know if there is a delimiter header.
 `begin_array` and `begin_sequence` need the kind of the element type to decide if there is a delimiter header.
+
+Add methods to read bitmask:
+```
+virtual bool read_bitmask(ACE_CDR::ULongLong& value, const BitmaskHelper& helper) = 0;
+
+template <typename T>
+bool read_bitmask(T& value, const BitmaskHelper& helper);
+```
