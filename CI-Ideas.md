@@ -21,3 +21,8 @@ Add badges for all important builds to scoreboard.
 * Cloud multicast repeater
 
 Fix compiler warnings on the scoreboard.
+
+# Builds to Add to GHA
+
+* Wide-character on Windows (no XML or security)
+* Build of OpenDDS with security and static
