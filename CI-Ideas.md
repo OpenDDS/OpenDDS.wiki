@@ -19,6 +19,7 @@ Add badges for all important builds to scoreboard.
 * meta-opendds
 * DDS Permissions
 * Cloud multicast repeater
+* DDS RTPS Interoperability Testing results
 
 Fix compiler warnings on the scoreboard.
 
