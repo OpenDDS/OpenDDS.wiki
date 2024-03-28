@@ -2,8 +2,7 @@ Welcome to the OpenDDS wiki!
 
 See [[Roadmap]] for the changes planned for upcoming versions.
 
-# OpenDDS Project Statuses
-
+# OpenDDS-Related Statuses
 
 - [OpenDDS](https://github.com/OpenDDS/OpenDDS):
 [**(Scoreboard)**](http://scoreboard.ociweb.com/dds.html)
@@ -17,6 +16,7 @@ See [[Roadmap]] for the changes planned for upcoming versions.
 [![Shapes Demo](https://github.com/OpenDDS/OpenDDS/actions/workflows/ishapes.yml/badge.svg)](https://github.com/OpenDDS/OpenDDS/actions/workflows/ishapes.yml)
 [![Create and publish a Docker image](https://github.com/OpenDDS/OpenDDS/actions/workflows/docker_image.yml/badge.svg)](https://github.com/OpenDDS/OpenDDS/actions/workflows/docker_image.yml)
 [![Update ACE/TAO Versions](https://github.com/OpenDDS/OpenDDS/actions/workflows/update-ace-tao.yml/badge.svg)](https://github.com/OpenDDS/OpenDDS/actions/workflows/update-ace-tao.yml)
+[![Build and deploy jekyll site](https://github.com/OpenDDS/OpenDDS/actions/workflows/workflow.yml/badge.svg)](https://github.com/OpenDDS/OpenDDS/actions/workflows/workflow.yml)
   - [OpenDDW](https://github.com/OpenDDS/OpenDDW):
     [![OpenDDW CI](https://github.com/OpenDDS/OpenDDW/actions/workflows/build.yml/badge.svg)](https://github.com/OpenDDS/OpenDDW/actions/workflows/build.yml)
     - [monitor](https://github.com/OpenDDS/opendds-monitor):
