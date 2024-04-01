@@ -1,12 +1,13 @@
 # On the Roadmap
 
 * OpenDDS 3.28
-  * User can receive a dynamic data sample, modify it, and send it
   * Finish at least some subset of [planned CMake improvements](https://github.com/OpenDDS/OpenDDS/pull/4374)
   * [XCDR2 ValueWriter](https://github.com/OpenDDS/OpenDDS/pull/4421/files)
   * DevGuide Config work
-  * [`create_sample` and `create_dynamic_sample`](https://github.com/OpenDDS/OpenDDS/pull/4373)
+  * Tentatively scheduled for 2024-04-12
 * OpenDDS 3.29
+  * [`create_sample` and `create_dynamic_sample`](https://github.com/OpenDDS/OpenDDS/pull/4373)
+  * User can receive a dynamic data sample, modify it, and send it
   * [`@optional` support](https://github.com/OpenDDS/OpenDDS/pull/4364)
   * [`map` support](https://github.com/OpenDDS/OpenDDS/pull/3603)
   * [Finish ConfigStore work](https://github.com/orgs/OpenDDS/projects/2)
