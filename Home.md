@@ -30,6 +30,8 @@ See [[Roadmap]] for the changes planned for upcoming versions.
 - [DDS Permissions Manager](https://github.com/OpenDDS/DDSPermissionsManager):
   [![Build And Test With Gradle](https://github.com/OpenDDS/DDSPermissionsManager/actions/workflows/gradle.yml/badge.svg)](https://github.com/OpenDDS/DDSPermissionsManager/actions/workflows/gradle.yml)
   [![Cypress Tests](https://github.com/OpenDDS/DDSPermissionsManager/actions/workflows/cypress.yml/badge.svg)](https://github.com/OpenDDS/DDSPermissionsManager/actions/workflows/cypress.yml)
+- [cloud-multicast-repeater](https://github.com/OpenDDS/cloud-multicast-repeater)
+  [![CI](https://github.com/OpenDDS/cloud-multicast-repeater/actions/workflows/ci.yml/badge.svg)](https://github.com/OpenDDS/cloud-multicast-repeater/actions/workflows/ci.yml)
 - [OpenDDS-Android](https://github.com/OpenDDS/OpenDDS-Android):
   [![matrix](https://github.com/OpenDDS/OpenDDS-Android/actions/workflows/matrix.yml/badge.svg)](https://github.com/OpenDDS/OpenDDS-Android/actions/workflows/matrix.yml)
 - [omg-dds/dds-rtps](https://github.com/omg-dds/dds-rtps): [![Testing Interoperability](https://github.com/omg-dds/dds-rtps/actions/workflows/main.yml/badge.svg)](https://github.com/omg-dds/dds-rtps/actions/workflows/main.yml)
