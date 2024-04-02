@@ -36,6 +36,7 @@
   * Replace macros in user API like `TheParticipantFactory*` and `*_QOS_DEFAULT`
   * [64-bit `Time_t`](https://github.com/OpenDDS/OpenDDS/pull/4425)
   * Remove support in CMake for [using an IDL file with multiple targets](https://github.com/OpenDDS/OpenDDS/issues/4306#issuecomment-1968338609)
+  * Decide on consistent way of referring to transports and transport types in the documentation
 * OpenDDS 4.x
   * Remove dependency on TAO
     * Replace `tao_idl` with `opendds_idl`
