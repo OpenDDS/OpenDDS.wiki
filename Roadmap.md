@@ -10,7 +10,7 @@
   * User can receive a dynamic data sample, modify it, and send it
   * [`@optional` support](https://github.com/OpenDDS/OpenDDS/pull/4364)
   * [`map` support](https://github.com/OpenDDS/OpenDDS/pull/3603)
-  * [Finish ConfigStore work](https://github.com/orgs/OpenDDS/projects/2)
+  
 * OpenDDS 4.0
   * Remove UDP transport
   * Remove multicast transport
