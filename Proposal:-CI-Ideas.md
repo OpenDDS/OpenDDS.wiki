@@ -1,3 +1,7 @@
+Fix the compiler warnings in GHA and scoreboard
+Turning warnings into errors
+Evaluate the warning flags for ones we should add or remove
+
 Reproducible Builds https://github.com/OpenDDS/OpenDDS/discussions/4597
 
 vcpkg ideas:
