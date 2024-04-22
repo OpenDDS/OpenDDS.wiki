@@ -1,3 +1,5 @@
+Reproducible Builds https://github.com/OpenDDS/OpenDDS/discussions/4597
+
 vcpkg ideas:
 What can we do so we don't have to update the hash constant in many different repos every time vcpkg releases a new version?
 Dependabot style PR to try the new hash?
