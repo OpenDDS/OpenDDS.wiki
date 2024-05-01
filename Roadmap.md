@@ -10,7 +10,7 @@
   * Remove UDP transport
   * Remove multicast transport
   * Remove monitor
-  * Remove internal statistics
+  * Replace internal statistics with Internal DDS
   * Remove Excel plugin
   * Remove JMS support
   * Remove modeling SDK
