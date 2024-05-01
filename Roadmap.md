@@ -9,7 +9,7 @@
 * OpenDDS 4.0
   * Remove UDP transport
   * Remove multicast transport
-  * Remove monitor
+  * Remove monitor and statistics support
   * Replace internal statistics with Internal DDS
   * Remove Excel plugin
   * Remove JMS support
