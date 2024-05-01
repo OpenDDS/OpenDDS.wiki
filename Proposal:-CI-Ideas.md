@@ -1,3 +1,5 @@
+Build and test yaml should have one windows build with Qt. 
+
 Fix the compiler warnings in GHA and scoreboard
 Turning warnings into errors
 Evaluate the warning flags for ones we should add or remove
