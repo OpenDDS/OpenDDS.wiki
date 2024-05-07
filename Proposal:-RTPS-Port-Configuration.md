@@ -28,14 +28,14 @@ While not entirely deterministic, the local port used for SPDP is predictable an
 
 Since the multicast addresses are configurable and SPDP ports are predictable, the main effort will be making the local SEDP and transport ports configurable.
 
-For the local SEDP port, we propose adding a new configuration variable `SedpPortMode=[random|sequential|probe]`.  `SedpLocalAddress` would take precedence if set.  The modes are as follows:
-* `random` - Use a random port (default).
+For the local SEDP port, we propose adding a new configuration variable `SedpPortMode=[system|sequential|probe]`.  `SedpLocalAddress` would take precedence if set.  The modes are as follows:
+* `system` - Use a system assigned port (default).
 * `sequential` - Attempt to use SPDP port + 1.
 * `probe` - Probe for an open port using a formula similar to the one used for SPDP: `PB + DG * domainId + D2 + PG * participantId` where the default value of `D2` is 11.  Assuming default values, this would cause the same behavior as sequential.
 All of the modes work with the templating mechanism.
 
-For the local transport port, we propose adding a new configuration variable `PortMode=[random|probe]`.  `local_address` would take precedence if set.  The modes are as follows:
-* `random` - Use a random port (default).
+For the local transport port, we propose adding a new configuration variable `PortMode=[system|probe]`.  `local_address` would take precedence if set.  The modes are as follows:
+* `system` - Use a system port (default).
 * `probe` - Probe for an open port using a formula similar to the one used for SPDP: `PB + DG * domainId + D3 + PG * transportId`.
 All of the modes work with the templating mechanism.
 
