@@ -18,6 +18,7 @@
   * Update GoogleTest submodule past 1.8 once C++03 support is dropped.
   * Make RTPS default transport
   * Make RTPS default discovery
+  * Make code generation default to `opendds_idl` for C++ user types to help transition away from `tao_idl`.
   * Remove currently deprecated elements:
     * `DDS_*VERSION` macros
     * Deprecated CMake options and behavior like passing C/C++ to `opendds_target_sources`.
