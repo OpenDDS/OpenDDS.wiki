@@ -30,13 +30,15 @@ Since the multicast addresses are configurable and SPDP ports are predictable, t
 
 For the local SEDP port, we propose adding a new configuration variable `SedpPortMode=[system|sequential|probe]`.  `SedpLocalAddress` would take precedence if set.  The modes are as follows:
 * `system` - Use a system assigned port (default).
-* `sequential` - Attempt to use SPDP port + 1.
-* `probe` - Probe for an open port using a formula similar to the one used for SPDP: `PB + DG * domainId + D2 + PG * participantId` where the default value of `D2` is 11.  Assuming default values, this would cause the same behavior as sequential.
+
+~* `sequential` - Attempt to use SPDP port + 1.~
+
+* `probe` - Probe for an open port using a formula similar to the one used for SPDP: `PB + DG * domainId + DY + PG * participantId` where the default value of `DY` is 11.  Assuming default values, this would cause the same behavior as sequential.
 All of the modes work with the templating mechanism.
 
 For the local transport port, we propose adding a new configuration variable `PortMode=[system|probe]`.  `local_address` would take precedence if set.  The modes are as follows:
 * `system` - Use a system port (default).
-* `probe` - Probe for an open port using a formula similar to the one used for SPDP: `PB + DG * domainId + D3 + PG * transportId`.
+* `probe` - Probe for an open port using a formula similar to the one used for SPDP: `PB + DG * domainId + DZ + PG * transportId`.
 All of the modes work with the templating mechanism.
 
 # Example
@@ -50,7 +52,7 @@ PB=7400
 DG=250
 PG=3
 D1=10
-D2=11
+DY=11
 
 [transport_template/myrtps]
 transport_type=rtps_udp
@@ -58,13 +60,13 @@ PortMode=probe
 PB=7400
 DG=250
 PG=3
-D3=12
+DZ=12
 ```
 
 Recall that the formulas for local port assignment are
 * SPDP port = PB + DB * domainId + D1 + PG * participantId
-* SEDP port = PB + DB * domainId + D2 + PG * participantId
-* DATA port = PB + DB * domainId + D3 + PG * participantId
+* SEDP port = PB + DB * domainId + DY + PG * participantId
+* DATA port = PB + DB * domainId + DZ + PG * participantId
 
 | Domain        | Participant   | SPDP port | SEDP port | DATA port |
 | ------------- | ------------- | --------- | --------- | --------- |
