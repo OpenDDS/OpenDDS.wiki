@@ -31,7 +31,7 @@ Since the multicast addresses are configurable and SPDP ports are predictable, t
 For the local SEDP port, we propose adding a new configuration variable `SedpPortMode=[system|sequential|probe]`.  `SedpLocalAddress` would take precedence if set.  The modes are as follows:
 * `system` - Use a system assigned port (default).
 
-~* `sequential` - Attempt to use SPDP port + 1.~
+* ~`sequential` - Attempt to use SPDP port + 1.~
 
 * `probe` - Probe for an open port using a formula similar to the one used for SPDP: `PB + DG * domainId + DY + PG * participantId` where the default value of `DY` is 11.  Assuming default values, this would cause the same behavior as sequential.
 All of the modes work with the templating mechanism.
