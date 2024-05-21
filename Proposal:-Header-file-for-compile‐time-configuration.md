@@ -52,6 +52,9 @@ Without depending on `__has_include`, the following scheme can allow it to be op
 
 **The config file will be required to make maintainability easier.**
 
+The config file can be ignored by defining `OPENDDS_IGNORE_OPENDDSCONFIG_H_FILE`.
+See https://github.com/OpenDDS/OpenDDS/issues/4497.
+
 ## Names and values of preprocessor macros
 
 ### Names
