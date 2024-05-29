@@ -23,6 +23,8 @@
     * `DDS_*VERSION` macros
     * Deprecated CMake options and behavior like passing C/C++ to `opendds_target_sources`.
     * `DomainRepoKey`, `RepositoryKey`, `SpdpRtpsRelayBeaconPeriod`, and `passive_connect_duration` config options, maybe responsive mode?
+    * [`SpdpRequestRandomPort`](https://opendds.readthedocs.io/en/master/devguide/run_time_configuration.html#cfg-prop-rtps_discovery-SpdpRequestRandomPort)
+    * [Decide on what RTPS port overflow does](https://github.com/OpenDDS/OpenDDS/blob/ba3dd97f1c6b1226190b54bf76ecc854725312e1/dds/DCPS/RTPS/MessageUtils.cpp#L150-L155)
     * `#pragma DCPS_DATA_TYPE`, `#pragma DCPS_DATA_KEY`, and `--no-dcps-data-type-warnings`
   * Remove support for CMake 3.3
   * Release branching and tagging:
