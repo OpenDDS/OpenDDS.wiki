@@ -4,7 +4,6 @@
   * [`create_sample` and `create_dynamic_sample`](https://github.com/OpenDDS/OpenDDS/pull/4373)
   * User can receive a dynamic data sample, modify it, and send it
   * [`@optional` support](https://github.com/OpenDDS/OpenDDS/pull/4364)
-  * [`map` support](https://github.com/OpenDDS/OpenDDS/pull/3603)
   
 * OpenDDS 4.0
   * Remove UDP transport
@@ -67,3 +66,5 @@
 # Not on the Roadmap (yet)
 
 * Replace Qos_XML_Handler with a standard's based approach like DDS-XML or DDS-JSON
+* [`map` support](https://github.com/OpenDDS/OpenDDS/pull/3603)
+
