@@ -9,7 +9,6 @@
   * Remove UDP transport
   * Remove multicast transport
   * Remove monitor and statistics support
-  * Replace internal statistics with Internal DDS
   * Remove Excel plugin
   * Remove JMS support
   * Remove modeling SDK
@@ -51,6 +50,7 @@
     * In Memory
   * Move idl2jni to opendds_idl
   * Convert ParticipantLocationTopic and ConnectionRecord to internal DDS topics
+  * Replace internal statistics with Internal DDS
 * OpenDDS 5.0
   * Remove InfoRepo
   * Remove TCP transport
