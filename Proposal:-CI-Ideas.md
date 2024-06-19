@@ -1,5 +1,3 @@
-Build and test yaml should have one windows build with Qt. 
-
 Fix the compiler warnings in GHA and scoreboard
 Turning warnings into errors
 Evaluate the warning flags for ones we should add or remove
@@ -39,3 +37,4 @@ Fix compiler warnings on the scoreboard.
 
 * Wide-character on Windows (no XML or security)
 * Build of OpenDDS with security and static
+* Window build with Qt
