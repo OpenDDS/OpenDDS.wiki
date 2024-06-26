@@ -13,6 +13,11 @@
   * Remove JMS support
   * Remove modeling SDK
   * C++ version and compiler upgrade
+    * C++17 will be the language version
+    * Compilers
+      * g++ 11
+      * clang 17 and defaults shipped with MacOS
+      * Visual Studio 2022
   * Update GoogleTest submodule past 1.8 once C++03 support is dropped.
   * Make RTPS default transport
   * Make RTPS default discovery
