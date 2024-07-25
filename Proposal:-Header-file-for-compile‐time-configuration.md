@@ -112,7 +112,7 @@ This can help with backwards-compatibility for existing macros.
 In addition to including the config header and defaulting the `OPENDDS_CONFIG_*` values, the wrapper file could do some addition things:
 
 * Basic consistency checks on the `OPENDDS_CONFIG_*` values.
-* From `Defintions.h`:
+* From `Definitions.h`:
   * As part of the `OPENDDS_CONFIG_*` values defaulting code:
     * `OPENDDS_NO_CONTENT_SUBSCRIPTION_PROFILE`
     * `OPENDDS_USES_AUTO_STATIC_INCLUDES`
