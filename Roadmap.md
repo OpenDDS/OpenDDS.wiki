@@ -1,9 +1,4 @@
 # On the Roadmap
-
-* OpenDDS 3.29
-  * [`create_sample` and `create_dynamic_sample`](https://github.com/OpenDDS/OpenDDS/pull/4373)
-  * [User can receive a dynamic data sample, modify it, and send it](https://github.com/OpenDDS/OpenDDS/pull/4609)
-  * [`@optional` support](https://github.com/OpenDDS/OpenDDS/pull/4364)
   
 * OpenDDS 4.0
   * Remove UDP transport
