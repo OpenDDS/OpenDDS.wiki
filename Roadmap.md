@@ -45,7 +45,7 @@
       * Update `v3.30` branch to point to `v3.30.1`
       * Create post release commit on `v3.30-dev` branch
       * Update `v3.30-dev` to point to `HEAD`
-    * OpenDDS 4.X (or what ever the latest major version is) would use `master` instead of `vX-dev`.
+    * OpenDDS 4 would use `master` instead of `v3-dev`
   * Rename classes using `ACE_Case` to `CamelCase`
   * Replace macros in user API like `TheParticipantFactory*` and `*_QOS_DEFAULT`
   * [64-bit `Time_t`](https://github.com/OpenDDS/OpenDDS/pull/4425)
