@@ -25,27 +25,7 @@
     * [Decide on what RTPS port overflow does](https://github.com/OpenDDS/OpenDDS/blob/ba3dd97f1c6b1226190b54bf76ecc854725312e1/dds/DCPS/RTPS/MessageUtils.cpp#L150-L155)
     * `#pragma DCPS_DATA_TYPE`, `#pragma DCPS_DATA_KEY`, and `--no-dcps-data-type-warnings`
   * Remove support for CMake 3.3
-  * Release branching and tagging:
-    * Change release tagging from `DDS-X.Y[.Z]` to `vX.Y.Z`
-    * Add stable major and minor release branches: `vX` and `vX.Y`
-    * Change minor release development branches from `DDS-X.Y-branch` to `vX.Y-dev`
-    * Add a branch for possible future OpenDDS 3.X development called `v3-dev`
-      * OpenDDS 4.X would get a `v4-dev` after master switches to OpenDDS 5
-    * Example workflow for a release of OpenDDS 3.30.0:
-      * Create release commit on `v3-dev` branch
-      * Create `v3.30.0` tag
-      * Update `v3` branch to point to `v3.30.0`
-      * Create `v3.30` branch to point to `v3.30.0`
-      * Create post release commit on `v3-dev` branch
-      * Create `v3.30-dev` branch to point to `HEAD`
-    * Example workflow for a release of OpenDDS 3.30.1:
-      * Create release commit on `v3.30-dev` branch
-      * Create `v3.30.1` tag
-      * Update `v3` branch to point to `v3.30.1` (if there wasn't a 3.31 release yet)
-      * Update `v3.30` branch to point to `v3.30.1`
-      * Create post release commit on `v3.30-dev` branch
-      * Update `v3.30-dev` to point to `HEAD`
-    * OpenDDS 4 would use `master` instead of `v3-dev`
+  * [Better Release Tagging and Branching](https://github.com/OpenDDS/OpenDDS/issues/4761)
   * Rename classes using `ACE_Case` to `CamelCase`
   * Replace macros in user API like `TheParticipantFactory*` and `*_QOS_DEFAULT`
   * [64-bit `Time_t`](https://github.com/OpenDDS/OpenDDS/pull/4425)
