@@ -4,6 +4,7 @@
   * Remove UDP transport
   * Remove multicast transport
   * Remove monitor and statistics support
+    * Removed LatencyBudget callback on Listener
   * Remove Excel plugin
   * Remove JMS support
   * Remove modeling SDK
