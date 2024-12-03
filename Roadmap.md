@@ -1,13 +1,16 @@
 # On the Roadmap
   
 * OpenDDS 4.0
-  * Remove UDP transport
-  * Remove multicast transport
-  * Remove monitor and statistics support
-    * Removed LatencyBudget callback on Listener
-  * Remove Excel plugin
-  * Remove JMS support
-  * Remove modeling SDK
+  * IN PROGRESS
+    * Remove UDP transport
+    * Remove multicast transport
+    * Remove monitor and statistics support
+      * Removed LatencyBudget callback on Listener
+    * Remove Excel plugin
+    * Remove JMS support
+    * Remove modeling SDK
+    * Make RTPS default transport
+    * Make RTPS default discovery
   * C++ version and compiler upgrade
     * C++17 will be the language version
     * Compilers
@@ -15,8 +18,6 @@
       * clang 17 and defaults shipped with MacOS
       * Visual Studio 2022
   * Update GoogleTest submodule past 1.8 once C++03 support is dropped.
-  * Make RTPS default transport
-  * Make RTPS default discovery
   * Make code generation default to `opendds_idl` for C++ user types to help transition away from `tao_idl`.
   * Remove currently deprecated elements:
     * `DDS_*VERSION` macros
