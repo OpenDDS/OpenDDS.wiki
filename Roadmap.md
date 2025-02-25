@@ -1,16 +1,7 @@
 # On the Roadmap
   
 * OpenDDS 4.0
-  * IN PROGRESS
-    * Remove UDP transport
-    * Remove multicast transport
-    * Remove monitor and statistics support
-      * Removed LatencyBudget callback on Listener
-    * Remove Excel plugin
-    * Remove JMS support
-    * Remove modeling SDK
-    * Make RTPS default transport
-    * Make RTPS default discovery
+  * https://github.com/orgs/OpenDDS/projects/12
   * C++ version and compiler upgrade
     * C++17 will be the language version
     * Compilers
