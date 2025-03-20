@@ -40,8 +40,11 @@
     * Shared Memory
     * In Memory
   * Move idl2jni to opendds_idl
-  * Convert ParticipantLocationTopic and ConnectionRecord to internal DDS topics
-  * Replace internal statistics with Internal DDS
+  * Convert to internal DDS topics
+    * ParticipantLocationTopic
+    * ConnectionRecord
+    * ThreadStatus
+    * All statistics collection and distribution
 * OpenDDS 5.0
   * Remove InfoRepo
   * Remove TCP transport
