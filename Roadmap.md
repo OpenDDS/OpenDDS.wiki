@@ -23,28 +23,32 @@
   * Replace macros in user API like `TheParticipantFactory*` and `*_QOS_DEFAULT`
   * [64-bit `Time_t`](https://github.com/OpenDDS/OpenDDS/pull/4425)
 * OpenDDS 4.x
-  * Remove support in CMake for [using an IDL file with multiple targets](https://github.com/OpenDDS/OpenDDS/issues/4306#issuecomment-1968338609)
-  * Decide on consistent way of referring to transports and transport types in the documentation
-  * Remove dependency on TAO
+  * Build
+    * Remove support in CMake for [using an IDL file with multiple targets](https://github.com/OpenDDS/OpenDDS/issues/4306#issuecomment-1968338609)
+    * Resolve remaining CMake issues
+      * Long-term solution for ACE
+      * Java builds
+      * Safety-profile builds
+  * Documentation
+    * Decide on consistent way of referring to transports and transport types in the documentation
+  * IDL and Dynamic Types
+    * Move idl2jni to opendds_idl
     * Replace `tao_idl` with `opendds_idl`
+    * Finish XTypes/DynamicData
+  * Discovery and Transport
+    * Transport framework refactoring
+      * RTPS UDP
+      * RTPS TCP
+      * Shared Memory
+      * In Memory
     * Make RtpsRelay a viable replacement for the InfoRepo
     * Provide equivalent support for InfoRepo+TCP using the RtpsRelay and an RTPS+TCP transport
-  * Resolve remaining CMake issues
-    * Long-term solution for ACE
-    * Java builds
-    * Safety-profile builds
-  * Finish XTypes/DynamicData
-  * Transport framework refactoring
-    * RTPS UDP
-    * RTPS TCP
-    * Shared Memory
-    * In Memory
-  * Move idl2jni to opendds_idl
-  * Convert to internal DDS topics
-    * ParticipantLocationTopic
-    * ConnectionRecord
-    * ThreadStatus
-    * All statistics collection and distribution
+  * Observability
+    * Convert to internal DDS topics
+      * ParticipantLocationTopic
+      * ConnectionRecord
+      * ThreadStatus
+      * All statistics collection and distribution
 * OpenDDS 5.0
   * Remove InfoRepo
   * Remove TCP transport
