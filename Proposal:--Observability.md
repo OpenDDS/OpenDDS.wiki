@@ -28,6 +28,7 @@ In OpenDDS 4, these will be converting to internal DDS topics.
 If the transport and discovery refactoring proposed in OpenDDS 4 uses internal DDS topics, then these topics will be available for users.
 
 Ideas for additional internal topics include:
+* Thread Monitoring
 * Local Entities - Samples describe participants, publishers/subscribers, writers/readers at the DCPS level and the RTPS/transport level.  This can include local and advertised IP addresses.
 * Remote Entities - Like Local Entities but covers discovered participants, writers, and readers.  This can include advertised IP addresses.
 * Matches - Records associations between local entities and remote entities.
