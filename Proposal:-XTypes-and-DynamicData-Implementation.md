@@ -153,8 +153,8 @@ This would apply to C++ objects and DynamicData.
 
 This is largely focused on the IDL compiler.
 
-We should also support arbitray annotation in TypeObject at some point.
-If we can get these annotation we could provide them to the user in ValueReader and ValueWriter and in other cases.
+We should also support arbitrary annotations in `TypeObject` at some point.
+If we can get these annotations we could provide them to the user in `ValueReader` and `ValueWriter` and in other cases.
 
 # Replace `MetaStruct` with `DynamicType`
 
