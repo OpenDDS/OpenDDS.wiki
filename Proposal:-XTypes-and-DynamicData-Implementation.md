@@ -3,34 +3,32 @@
 Currently, ValueWriter/ValueReader take a DDS::MemberDescriptor which is overkill.
 Implement a simpler version that only has the required information.
 
-# Consolidate `DynamicDataXcdrReadImpl`
+# Make `DynamicDataXcdrReadImpl` take buffers from assignable types
 
-## Make `DynamicDataXcdrReadImpl` take buffers from assignable types
-
-### Problem
+## Problem
 
 Instances of `DynamicDataXcdrReadImpl` are constructed with a DynamicType which is the type of the local reader.
 They are also constructed with a buffer containing the marshaled sample from the writer.
 The writer may be using a different but assignable type.
 If the type used by the writer is not exactly the same as the reader, the `DynamicDataXcdrReadImpl` instance can return an error.
 
-### Objective
+## Objective
 
 Make `DynamicDataXcdrReadImpl` behave correctly when the data is from an assignable but not type identical writer.
 
-### Approach
+## Approach
 
 Initialize `DynamicDataXcdrReadImpl` with the DynamicType of the local writer.
 Assume that the serialized data is from an assignable type.
 
-### Testing
+## Testing
 
 There should be three tests for DynamicDataXcdrReadImpl:
 1. Construct with a buffer from an identical type.  All data in the sample should read without errors.
 2. Construct with a buffer from an assignable but not identical type.  All data in the sample should read without errors.
 3. Construct with a buffer from a non-assignable type.  Some of the data should have read errors.
 
-## Random access optimization
+# Random access optimization of `DynamicDataXcdrReadImpl`
 Once a member is read, the offset of that member in the binary stream can be cached.
 If `DynamicDataXcdrReadImpl` is used directly, i.e. not as a backing store for `DynamicDataImpl`, this will always be a benefit since subsequent reads for the same member have the position of the member in the stream already.
 If it is used as a backing store for `DynamicDataImpl`, the benefit may be less since the value of the same member is also cached in `DynamicDataImpl`. But it may be useful when reading a succeeding member in the member order defined by the type -- it can jump to the greatest cached offset that still precedes the targeted member and start from there instead of from the beginning of the stream. However, this will be limited to final and appendable types since the order of the members is the same between the type definition and the binary data.
