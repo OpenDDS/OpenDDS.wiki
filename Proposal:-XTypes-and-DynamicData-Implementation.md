@@ -117,7 +117,6 @@ This would apply to C++ objects and DynamicData.
 * bitmask
 * bitset
 * map
-* @optional
 * Other built-in annotations?
 
 This is largely focused on the IDL compiler.
@@ -125,7 +124,7 @@ This is largely focused on the IDL compiler.
 We should also support arbitrary annotations in `TypeObject` at some point.
 If we can get these annotations we could provide them to the user in `ValueReader` and `ValueWriter` and in other cases.
 
-# Replace `MetaStruct` with `DynamicType`
+# Replace `MetaStruct` with `DynamicData`
 
 Assumes that CompleteTypeObjects are available.
 
