@@ -95,12 +95,6 @@ The `delete_type` method should clear the core to break cycles.
 
 ## Add a test for this scenario
 
-# Implement `create_dynamic_sample` and `create_sample`
-
-These methods convert between `DynamicData` and C++ objects.
-`DynamicDataAdapter` can be used to implement `create_dynamic_sample` by creating a `DynamicDataAdapter` from the C++ object.
-`create_sample` can be implemented by copying the `DynamicData` into a `DynamicDataAdapter` if necessary and returning the C++ object.
-
 # Round-trip tests
 
 Implement a series of tests involving a mix of static and dynamic writers and readers.
@@ -128,7 +122,6 @@ This dimension helps prove that the C++ and DynamicData implementations are comp
 
 # Issues from JIRA
 * 834 Fix DynamicData Issues From opendds-monitor Test App Updates
-* 815 Implement create_sample and create_dynamic_sample
 * 814 Extend DynamicResponse Test
 * 813 Revisit the get_*_value methods in DynamicDataImpl
 * 808 MultiTopic for DynamicData
@@ -442,15 +435,6 @@ This is necessary because TryConstruct needs to be evaluated to see if the sampl
         * Must understand is set on an unknown member
         * Bounds:  strings, sequences, arrays, etc. are properly situated within the buffer
 * Write a test with a DynamicDataReader to show the TryConstruct check is being performed.
-
-## Implement `create_sample` and `create_dynamic_sample`
-
-`Create_sample` takes a DynamicData and populates a C++ object.
-`Create_dynamic_sample` takes a C++ object and returns a DynamicData.
-`Create_sample` can be implemented by mounting a DynamicData over the C++ object and then copying from DynamicData to DynamicData.
-`Create_dynamic_sample` can be implemented by mounting a DynamicData over the C++ object and then cloning it.
-
-See #4373
 
 ## Allow using `DynamicData` in Java
 
