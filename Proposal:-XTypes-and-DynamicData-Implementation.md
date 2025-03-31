@@ -106,35 +106,6 @@ This ensures that static and dynamic entities can interact.
 The second dimension is whether or not the sample is mutated between B and C.
 This dimension helps prove that the C++ and DynamicData implementations are comparable.
 
-# GitHub Issues Related to XTypes and DynamicData
-
-* [IDL struct inheritance support](https://github.com/OpenDDS/OpenDDS/issues/4143)
-* [Make use of IDL to C++11 1.4 2-arg union member setters in opendds_idl-generated code](https://github.com/OpenDDS/OpenDDS/issues/3971)
-* [Nested mutable structs are set multiple times to default during deserialize](https://github.com/OpenDDS/OpenDDS/issues/3780)
-* [TypeConsistencyEnforcementQosPolicy doesn't use TypeConsistencyKind](https://github.com/OpenDDS/OpenDDS/issues/3762)
-  * What IDL feature do we need to enable this?  Bitbound for enums.
-* ["map" support for IDL](https://github.com/OpenDDS/OpenDDS/issues/3236)
-* [Demarshal problem when using @appendable and types evolve](https://github.com/OpenDDS/OpenDDS/issues/2946)
-* [Behavior of create_topic with calling it multiple times with the same topic_name](https://github.com/OpenDDS/OpenDDS/issues/2064)
-* [Support for unions in Content-Filtered Topic](https://github.com/OpenDDS/OpenDDS/issues/1113)
-
-# Issues from JIRA
-* 834 Fix DynamicData Issues From opendds-monitor Test App Updates
-* 814 Extend DynamicResponse Test
-* 813 Revisit the get_*_value methods in DynamicDataImpl
-* 808 MultiTopic for DynamicData
-* 800 Test DynamicDataImpl in the XCDR Test
-* 798 Factor out Common Enum/Bitmask Bounds Checks in DynamicDataXcdrReadImpl
-* 797 Support Try Construct in DynamicDataXcdrReadImpl
-* 796 Support Missing Values in DynamicDataXcdrReadImpl
-* 753 Use DynamicDataImpl for both readers and writers
-* 746 Investigate Efficiency of DynamicData key_less_than 
-* 745 Change DynamicDataImpl to use lazy initialization again
-* 728 Consolidate handling of bitmask types in DynamicDataImpl
-* 727 Add XCDR1 support for DynamicDataImpl (possibly)
-* 725 Fix long double issue of DynamicDataImpl
-* 754 Integrate DynamicData Writes (in monitor)
-
 # Implement XCDR1 for appendable and mutable
 
 This would apply to C++ objects and DynamicData.
@@ -455,3 +426,32 @@ To summarize
 * XTypes concerns like mutability and TryConstruct are embedded in ValueReader/ValueWriter.
 * Generic vread/vwrite functions can be used to explore serialization without generated code.
 * Design for deserializing should traverse stuff once where stuff collectively is C++ representation, the schema, and the serialized representation.
+
+# GitHub Issues Related to XTypes and DynamicData
+
+* [IDL struct inheritance support](https://github.com/OpenDDS/OpenDDS/issues/4143)
+* [Make use of IDL to C++11 1.4 2-arg union member setters in opendds_idl-generated code](https://github.com/OpenDDS/OpenDDS/issues/3971)
+* [Nested mutable structs are set multiple times to default during deserialize](https://github.com/OpenDDS/OpenDDS/issues/3780)
+* [TypeConsistencyEnforcementQosPolicy doesn't use TypeConsistencyKind](https://github.com/OpenDDS/OpenDDS/issues/3762)
+  * What IDL feature do we need to enable this?  Bitbound for enums.
+* ["map" support for IDL](https://github.com/OpenDDS/OpenDDS/issues/3236)
+* [Demarshal problem when using @appendable and types evolve](https://github.com/OpenDDS/OpenDDS/issues/2946)
+* [Behavior of create_topic with calling it multiple times with the same topic_name](https://github.com/OpenDDS/OpenDDS/issues/2064)
+* [Support for unions in Content-Filtered Topic](https://github.com/OpenDDS/OpenDDS/issues/1113)
+
+# Issues from JIRA
+* 834 Fix DynamicData Issues From opendds-monitor Test App Updates
+* 814 Extend DynamicResponse Test
+* 813 Revisit the get_*_value methods in DynamicDataImpl
+* 808 MultiTopic for DynamicData
+* 800 Test DynamicDataImpl in the XCDR Test
+* 798 Factor out Common Enum/Bitmask Bounds Checks in DynamicDataXcdrReadImpl
+* 797 Support Try Construct in DynamicDataXcdrReadImpl
+* 796 Support Missing Values in DynamicDataXcdrReadImpl
+* 753 Use DynamicDataImpl for both readers and writers
+* 746 Investigate Efficiency of DynamicData key_less_than 
+* 745 Change DynamicDataImpl to use lazy initialization again
+* 728 Consolidate handling of bitmask types in DynamicDataImpl
+* 727 Add XCDR1 support for DynamicDataImpl (possibly)
+* 725 Fix long double issue of DynamicDataImpl
+* 754 Integrate DynamicData Writes (in monitor)
