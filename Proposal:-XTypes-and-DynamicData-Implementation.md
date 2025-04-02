@@ -1,3 +1,39 @@
+# Overview
+
+The following list contains tasks organized by dependency and priority:
+
+1. Retire `tao_idl`
+   1. Support additional types and annotations
+2. Make `DynamicDataXcdrReadImpl` support different types (reader vs. writer)
+   1. Finish `DynamicType` and `DynamicData` so we can run an end-to-end test in homogenous and mixed environments
+      1. Replace `MetaStruct` with `DynamicData`
+      2. Make `DynamicData/DynamicType` available in Java
+         3. Support the `Observer` in Java
+3. Use `DynamicData` for `Observer`
+4. Optimize the `TypeObject` implementation (if possible)
+   1. Only generate complete type objects
+5. `ValueReader/ValueWriter` improvements
+   1. Templatize `vread/vwrite`
+      1. Support `TryConstruct` in `vread`
+         1. Unify marshalling and `vread/vwrite`
+            1. Implement the DDS-XML and DDS-JSON specs.
+            2. XCDR1 for appendable and mutable types.
+6. Retire `idl2jni`
+7. Improve the performance of `DynamicDataXcdrReadImpl`
+8. Address language binding issues and improvements
+
+## References
+
+* https://github.com/OpenDDS/OpenDDS/wiki
+* https://github.com/OpenDDS/OpenDDS/wiki/DynamicData-Semantics
+* https://github.com/OpenDDS/OpenDDS/wiki/Proposal:-@optional-support
+* https://github.com/OpenDDS/OpenDDS/wiki/Proposal:-Changes-to-ValueReader-Interface-to-support-additional-serialization-formats
+* https://github.com/OpenDDS/OpenDDS/wiki/Proposal:-IDL-4
+* https://github.com/OpenDDS/OpenDDS/wiki/Proposal:-XTypes-and-DynamicData-Implementation
+* https://github.com/OpenDDS/OpenDDS/wiki/Status-of-ValueReader-and-ValueWriter-implementations
+* https://opendds.readthedocs.io/en/latest-release/devguide/xtypes.html#unimplemented-features
+* https://opendds.readthedocs.io/en/latest-release/devguide/introduction.html#introduction-idl-compliance
+
 # Implement Simple MemberDescriptor for ValueWriter/ValueReader
 
 Currently, ValueWriter/ValueReader take a DDS::MemberDescriptor which is overkill.
