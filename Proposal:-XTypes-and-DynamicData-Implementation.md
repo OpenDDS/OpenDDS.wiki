@@ -7,8 +7,8 @@ The following list contains tasks organized by dependency and priority:
 2. Make `DynamicDataXcdrReadImpl` support different types (reader vs. writer)
    1. Finish `DynamicType` and `DynamicData` so we can run an end-to-end test in homogenous and mixed environments
       1. Replace `MetaStruct` with `DynamicData`
-      2. Make `DynamicData/DynamicType` available in Java
-         3. Support the `Observer` in Java
+      2. Make `DynamicData/DynamicType` available in Java (depends on 3)
+         1. Support the `Observer` in Java
 3. Use `DynamicData` for `Observer`
 4. Optimize the `TypeObject` implementation (if possible)
    1. Only generate complete type objects
