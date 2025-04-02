@@ -9,7 +9,7 @@ The following list contains tasks organized by dependency and priority:
       1. Replace `MetaStruct` with `DynamicData`
       2. Make `DynamicData/DynamicType` available in Java
 3. Use `DynamicData` for `Observer`
-   1. Make `Observer` available in Java (depends on 2.a.i)
+   1. Make `Observer` available in Java (depends on 2.i.b)
 4. Optimize the `TypeObject` implementation (if possible)
    1. Only generate complete type objects
 5. `ValueReader/ValueWriter` improvements
