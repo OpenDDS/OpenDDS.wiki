@@ -66,4 +66,5 @@
 * Replace Qos_XML_Handler with a standard's based approach like DDS-XML or DDS-JSON
 * [`map` support](https://github.com/OpenDDS/OpenDDS/pull/3603)
 * Treat not using security like a special case of security, i.e., no-op security plugins
+* RTPS 2.5
 
