@@ -22,6 +22,7 @@
   * Rename classes using `ACE_Case` to `CamelCase`
   * Replace macros in user API like `TheParticipantFactory*` and `*_QOS_DEFAULT`
   * [64-bit `Time_t`](https://github.com/OpenDDS/OpenDDS/pull/4425)
+  * should we keep the modeling SDK tests?
 * OpenDDS 4.x
   * Build
     * Remove support in CMake for [using an IDL file with multiple targets](https://github.com/OpenDDS/OpenDDS/issues/4306#issuecomment-1968338609)
