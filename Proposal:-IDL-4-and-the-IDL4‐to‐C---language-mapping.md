@@ -1,4 +1,4 @@
-In general, the IDL4 mapping is similar to the previous mappings (C++11 and IDL to Java 1.3), with significant differences shown in tables below.  Code generation on the backend, however, will be somewhat different and even more so for the Java mapping.  Aside from replacing the TAO IDL backend with one that does not reference TAO, the OpenDDS IDL compiler has the basic infrastructure required to achieve the mapping.
+In general, the IDL4 mapping is similar to the previous mappings (C++11 and IDL to C++ 1.3), with significant differences shown in tables below.  Code generation on the backend, however, will be somewhat different and even more so for the Java mapping.  Aside from replacing the TAO IDL backend with one that does not reference TAO, the OpenDDS IDL compiler has the basic infrastructure required to achieve the mapping.
 
 The backend of the OpenDDS IDL compiler will need to generate client side C++ files to contain the additional code for the following IDL constructs.
 * module - already implemented
@@ -6,7 +6,7 @@ The backend of the OpenDDS IDL compiler will need to generate client side C++ fi
 * interface (only local interfaces)
 * typedef - already implemented, but may need to support typedefs of new types
 * struct - already implemented, but changed in IDL4-to-C++ (see below)
-  * struct inheritance
+  * struct inheritance (not yet implemented -- needs frontend support)
 * const - already implemented, minor change in IDL4-to-C++ (see below)
 * union - already implemented
 * enum - already implemented
@@ -34,7 +34,6 @@ The term “Building Block” is used within the spec to describe the specific c
     * These should all eventually be supported, but for the most part they’re not required to compile the spec’s IDL except…
       * octet-discriminated unions in core XTypes
       * struct inheritance could simplify the security spec IDL
-      * maps in XTypes Dynamic Language Binding
   * Anonymous Types (some support already exists)
   * Annotations
 * Probably don't need
@@ -55,14 +54,19 @@ The IDL4 to C++ Language Mapping is similar to the C++11 Language Mapping.  Ther
 | C++ keywords | Prefixed with _cxx_ | It is stated in 7.1.2 that they are prefixed with _, but in A.1.10.1 it says _cxx_ is the prefix. Additional keywords: atomic_cancel, atomic_commit, atomic_noexcept, char8_t, co_await, co_return, co_yield, concept, consteval, constinit, nullptr, reflexpr, requires, static_assert, synchronized. [xorg is listed as a keyword, but I believe this is a typo] |
 | Explicitly-Named Integer Types | None | int8, uint8, int16, uint16, int32, uint32, int64, uint64 |
 | Interface | Operations map to virtual functions. | Operations map to pure virtual functions. |
-| const | Maps to constexpr for numeric constants and const for strings. | Maps to constexpr for all const types. |
+| const | Maps to constexpr for numeric constants and const for strings. | Maps to constexpr for all const types. Uses string_view for strings. |
 | traits | Defined as IDL::traits<T>. | templates defined in the omg::types namespace, also referenced as CORBA::traits<T>, and, with regards to map traits, they are referred to as IDL::traits<T> |
 | “bound” traits | defined to be std::integral_constants with a type of uint32_t | defined to be std::integral_constants with a type of size_t |
-| struct | Mapped to C++ classes with accessors for fields. | Mapped to structs with direct access to members. |
+| struct | Mapped to C++ classes with accessors for fields. | Mapped to structs with direct access to members.  Includes swap, operators !=/==. |
 | union | | wchar and octet are valid discriminator types. |
 | map | “bound” trait only for bounded maps. | “bound” trait for both bounded and unbounded maps. |
 | Additional Annotations | | @value, @default, @default_literal, @range, @min, @max, @external, @verbatim, @service, @oneway, @ami, @cpp_mapping |
-| string or wstring| Bounded string must be distinct from unbounded string. | Must define omg::types::string and omg::types::bounded_string<N>, but can both be std::string |
+| string or wstring| Bounded string must be distinct from unbounded string. | Must define omg::types::string and omg::types::bounded_string<N>, but can both be aliases of std::string |
+
+| Language Construct | IDL-to-C++ "classic" | IDL4-to-C++ |
+|--------------------|----------------------|-------------|
+| valuetype          | Includes OBV_* derived class; Derives from ValueBase | No OBV_* derived class; no ValueBase |
+
 
 The IDL4 to Java Language Mapping is significantly different from the IDL to Java Language Mapping 1.3.  In addition to changing the way constructs are mapped, it provides two naming schemes which change the style of the generated code, additional reserved names (assert, enum, and strictfp), and support for long double (as java.math.BigDecimal).
 
